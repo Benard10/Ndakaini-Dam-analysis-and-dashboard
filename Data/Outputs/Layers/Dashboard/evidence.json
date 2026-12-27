@@ -1,0 +1,281 @@
+{
+  "thresholds": [
+    {
+      "threshold": 0,
+      "level_change_m": -7.233714126673476,
+      "storage_change_million_m3": -16.70684445350225
+    },
+    {
+      "threshold": 0.05,
+      "level_change_m": -7.420518542358423,
+      "storage_change_million_m3": -16.55770054703658
+    },
+    {
+      "threshold": 0.1,
+      "level_change_m": -7.8989398216942845,
+      "storage_change_million_m3": -16.855434212960194
+    }
+  ],
+  "scenario": [
+    {
+      "days": 1,
+      "net_million_m3": -0.1728
+    },
+    {
+      "days": 30,
+      "net_million_m3": -5.184
+    },
+    {
+      "days": 90,
+      "net_million_m3": -15.552
+    }
+  ],
+  "n": 13,
+  "rain_partial": {
+    "r": -0.1202062977924558,
+    "low": -0.3805447380704599,
+    "high": 0.06158961274077368
+  },
+  "loss_partial": {
+    "r": -0.07262741838565907,
+    "low": -0.23803609826889088,
+    "high": 0.183449583977763
+  },
+  "normal": {
+    "oct_mm": 273.67417482405097,
+    "nov_mm": 302.3342186531419,
+    "rain_mm": 576.008393477193
+  },
+  "rain_cells": 10,
+  "rho": -0.1593137254901961,
+  "complete_rho": -0.13406593406593406,
+  "prior_rho": -0.15934065934065936,
+  "loss": {
+    "basin_ha": 289.31389531441965,
+    "reserve_ha": 110.00294744082944
+  },
+  "peak": 2014,
+  "years": [
+    {
+      "year": 2010,
+      "oct_mm": 243.8942465365,
+      "nov_mm": 189.8580448347,
+      "rain_mm": 433.7522913712,
+      "anomaly_pct": -24.6968800658,
+      "basin_ha": 9.4617440798,
+      "reserve_ha": 2.4616113646,
+      "level_change_m": -1.3122284934,
+      "storage_change_million_m3": -3.7223509793,
+      "gap": false,
+      "prior_loss_ha": null
+    },
+    {
+      "year": 2011,
+      "oct_mm": 422.572738341,
+      "nov_mm": 502.8469677836,
+      "rain_mm": 925.4197061245,
+      "anomaly_pct": 60.6608022737,
+      "basin_ha": 0.2307740536,
+      "reserve_ha": 0.0,
+      "level_change_m": 1.1498973142,
+      "storage_change_million_m3": 3.1869192304,
+      "gap": false,
+      "prior_loss_ha": 2.4616113646
+    },
+    {
+      "year": 2012,
+      "oct_mm": 374.6569236547,
+      "nov_mm": 243.1683733927,
+      "rain_mm": 617.8252970474,
+      "anomaly_pct": 7.2597733026,
+      "basin_ha": 9.6155731638,
+      "reserve_ha": 1.7692790554,
+      "level_change_m": -2.1162650316,
+      "storage_change_million_m3": -5.0214016592,
+      "gap": true,
+      "prior_loss_ha": 0.0
+    },
+    {
+      "year": 2013,
+      "oct_mm": 81.6414751535,
+      "nov_mm": 326.685905069,
+      "rain_mm": 408.3273802226,
+      "anomaly_pct": -29.1108628196,
+      "basin_ha": 9.3079197299,
+      "reserve_ha": 5.0001465311,
+      "level_change_m": -2.9038807482,
+      "storage_change_million_m3": -7.5010299921,
+      "gap": false,
+      "prior_loss_ha": 1.7692790554
+    },
+    {
+      "year": 2014,
+      "oct_mm": 224.1399841428,
+      "nov_mm": 201.9140859458,
+      "rain_mm": 426.0540700887,
+      "anomaly_pct": -26.0333573411,
+      "basin_ha": 34.2315838239,
+      "reserve_ha": 28.9237961988,
+      "level_change_m": 1.3988603753,
+      "storage_change_million_m3": 3.6759551404,
+      "gap": false,
+      "prior_loss_ha": 5.0001465311
+    },
+    {
+      "year": 2015,
+      "oct_mm": 384.5922985347,
+      "nov_mm": 654.9073716408,
+      "rain_mm": 1039.4996701755,
+      "anomaly_pct": 80.4660629857,
+      "basin_ha": 12.7695182383,
+      "reserve_ha": 7.6155743927,
+      "level_change_m": -9.2041052591,
+      "storage_change_million_m3": -20.1902932,
+      "gap": false,
+      "prior_loss_ha": 28.9237961988
+    },
+    {
+      "year": 2016,
+      "oct_mm": 108.8529701394,
+      "nov_mm": 223.3506732053,
+      "rain_mm": 332.2036433446,
+      "anomaly_pct": -42.3265967811,
+      "basin_ha": 41.0009410379,
+      "reserve_ha": 28.5392070884,
+      "level_change_m": -5.2009933605,
+      "storage_change_million_m3": -8.9218881063,
+      "gap": true,
+      "prior_loss_ha": 7.6155743927
+    },
+    {
+      "year": 2017,
+      "oct_mm": 337.5385796343,
+      "nov_mm": 409.6345984711,
+      "rain_mm": 747.1731781054,
+      "anomaly_pct": 29.7156754253,
+      "basin_ha": 14.1541096079,
+      "reserve_ha": 3.3847092363,
+      "level_change_m": -4.1083708988,
+      "storage_change_million_m3": -5.6275654472,
+      "gap": false,
+      "prior_loss_ha": 28.5392070884
+    },
+    {
+      "year": 2018,
+      "oct_mm": 218.7457555143,
+      "nov_mm": 171.6826065946,
+      "rain_mm": 390.4283621088,
+      "anomaly_pct": -32.2182859607,
+      "basin_ha": 32.3084213429,
+      "reserve_ha": 13.8465574214,
+      "level_change_m": -2.4617783682,
+      "storage_change_million_m3": -6.0321993888,
+      "gap": false,
+      "prior_loss_ha": 3.3847092363
+    },
+    {
+      "year": 2019,
+      "oct_mm": 848.8525062286,
+      "nov_mm": 395.1633504235,
+      "rain_mm": 1244.0158566522,
+      "anomaly_pct": 115.9718279698,
+      "basin_ha": 19.8465113637,
+      "reserve_ha": 0.1538502195,
+      "level_change_m": 1.2970619525,
+      "storage_change_million_m3": 2.2516411671,
+      "gap": false,
+      "prior_loss_ha": 13.8465574214
+    },
+    {
+      "year": 2020,
+      "oct_mm": 338.4415041737,
+      "nov_mm": 253.0972243739,
+      "rain_mm": 591.5387285476,
+      "anomaly_pct": 2.6961994385,
+      "basin_ha": 26.6928309669,
+      "reserve_ha": 2.3077596792,
+      "level_change_m": -1.4406820527,
+      "storage_change_million_m3": -3.6211817114,
+      "gap": false,
+      "prior_loss_ha": 0.1538502195
+    },
+    {
+      "year": 2021,
+      "oct_mm": 191.7769351901,
+      "nov_mm": 165.331048686,
+      "rain_mm": 357.1079838761,
+      "anomaly_pct": -38.0029895536,
+      "basin_ha": 3.615445405,
+      "reserve_ha": 0.0,
+      "level_change_m": 2.6175657196,
+      "storage_change_million_m3": 5.8932447902,
+      "gap": true,
+      "prior_loss_ha": 2.3077596792
+    },
+    {
+      "year": 2022,
+      "oct_mm": 212.4149013852,
+      "nov_mm": 640.9409535561,
+      "rain_mm": 853.3558549412,
+      "anomaly_pct": 48.1498993078,
+      "basin_ha": 10.8463442236,
+      "reserve_ha": 0.0,
+      "level_change_m": -4.7457122865,
+      "storage_change_million_m3": -9.4549952195,
+      "gap": false,
+      "prior_loss_ha": 0.0
+    },
+    {
+      "year": 2023,
+      "oct_mm": 245.2711259558,
+      "nov_mm": 730.7391827141,
+      "rain_mm": 976.0103086699,
+      "anomaly_pct": 69.443765008,
+      "basin_ha": 4.6923946472,
+      "reserve_ha": 0.3846265562,
+      "level_change_m": -6.0125023264,
+      "storage_change_million_m3": -11.6724826042,
+      "gap": false,
+      "prior_loss_ha": 0.0
+    },
+    {
+      "year": 2024,
+      "oct_mm": 149.9999011009,
+      "nov_mm": 529.2963425262,
+      "rain_mm": 679.296243627,
+      "anomaly_pct": 17.9316571285,
+      "basin_ha": 35.6160652671,
+      "reserve_ha": 0.3076989588,
+      "level_change_m": -0.1486428677,
+      "storage_change_million_m3": -0.3819055368,
+      "gap": false,
+      "prior_loss_ha": 0.3846265562
+    },
+    {
+      "year": 2025,
+      "oct_mm": 262.28505173,
+      "nov_mm": 115.3008940037,
+      "rain_mm": 377.5859457337,
+      "anomaly_pct": -34.4478396479,
+      "basin_ha": 24.9237183628,
+      "reserve_ha": 15.3081307385,
+      "level_change_m": -1.5718782979,
+      "storage_change_million_m3": -3.9688233294,
+      "gap": false,
+      "prior_loss_ha": 0.3076989588
+    },
+    {
+      "year": 2026,
+      "oct_mm": 184.5897782197,
+      "nov_mm": 261.8431503527,
+      "rain_mm": 446.4329285724,
+      "anomaly_pct": -22.4954126315,
+      "basin_ha": null,
+      "reserve_ha": null,
+      "level_change_m": -7.4205185424,
+      "storage_change_million_m3": -16.557700547,
+      "gap": false,
+      "prior_loss_ha": 15.3081307385
+    }
+  ]
+}

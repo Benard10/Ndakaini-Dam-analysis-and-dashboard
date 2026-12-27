@@ -1,0 +1,16 @@
+﻿const {chromium}=require('@playwright/test'),{pathToFileURL}=require('url'),assert=require('node:assert/strict')
+;(async()=>{const b=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+try{
+const p=await b.newPage({viewport:{width:1366,height:768}})
+p.on('pageerror',e=>{console.error(e.message);process.exitCode=1})
+await p.goto(pathToFileURL(require('path').resolve('Ndakaini_Dashboard.html')).href)
+await p.waitForTimeout(1800)
+const frame=()=>p.locator('#ripples').evaluate(c=>c.toDataURL())
+const empty=()=>p.locator('#ripples').evaluate(c=>!c.getContext('2d').getImageData(0,0,c.width,c.height).data.some(v=>v))
+const a=await frame();await p.waitForTimeout(400);assert.notEqual(a===await frame(),true)
+await p.screenshot({path:'waves.jpg'})
+for(const id of ['waves','water']){await p.uncheck('#'+id);assert(await empty());await p.check('#'+id);assert(!await empty())}
+await p.selectOption('#year','2017');await p.click('#expand');await p.waitForTimeout(600);assert(!await empty())
+await p.click('.maplibregl-ctrl-zoom-in');await p.waitForTimeout(650);assert(!await empty())
+console.log('Wave animation, controls, expanded quarter and zoom passed')
+}finally{await b.close()}})()

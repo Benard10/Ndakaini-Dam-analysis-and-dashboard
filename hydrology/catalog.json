@@ -1,0 +1,25 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.0.0",
+  "id": "gem-15-catalog",
+  "title": "GEM-15 STAC Catalog",
+  "description": "Static STAC catalog of GEM-15 Cloud-Optimized GeoTIFFs.",
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/stac/catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "child",
+      "href": "./gem-15/collection.json",
+      "type": "application/json",
+      "title": "GEM-15: Google Elevation Models at 15 m"
+    }
+  ]
+}

@@ -1,0 +1,619 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.0.0",
+  "id": "gem-15_m10_p30",
+  "title": "gem-15 m10_p30",
+  "description": "Cells in the 10x10 degree group m10_p30 (bbox [30.0,-10.0,40.0,0.0]).",
+  "links": [
+    {
+      "rel": "root",
+      "href": "../../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm1/w30sm1.json",
+      "type": "application/json",
+      "title": "w30sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm10/w30sm10.json",
+      "type": "application/json",
+      "title": "w30sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm2/w30sm2.json",
+      "type": "application/json",
+      "title": "w30sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm3/w30sm3.json",
+      "type": "application/json",
+      "title": "w30sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm4/w30sm4.json",
+      "type": "application/json",
+      "title": "w30sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm5/w30sm5.json",
+      "type": "application/json",
+      "title": "w30sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm6/w30sm6.json",
+      "type": "application/json",
+      "title": "w30sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm7/w30sm7.json",
+      "type": "application/json",
+      "title": "w30sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm8/w30sm8.json",
+      "type": "application/json",
+      "title": "w30sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w30sm9/w30sm9.json",
+      "type": "application/json",
+      "title": "w30sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm1/w31sm1.json",
+      "type": "application/json",
+      "title": "w31sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm10/w31sm10.json",
+      "type": "application/json",
+      "title": "w31sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm2/w31sm2.json",
+      "type": "application/json",
+      "title": "w31sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm3/w31sm3.json",
+      "type": "application/json",
+      "title": "w31sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm4/w31sm4.json",
+      "type": "application/json",
+      "title": "w31sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm5/w31sm5.json",
+      "type": "application/json",
+      "title": "w31sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm6/w31sm6.json",
+      "type": "application/json",
+      "title": "w31sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm7/w31sm7.json",
+      "type": "application/json",
+      "title": "w31sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm8/w31sm8.json",
+      "type": "application/json",
+      "title": "w31sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w31sm9/w31sm9.json",
+      "type": "application/json",
+      "title": "w31sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm1/w32sm1.json",
+      "type": "application/json",
+      "title": "w32sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm10/w32sm10.json",
+      "type": "application/json",
+      "title": "w32sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm2/w32sm2.json",
+      "type": "application/json",
+      "title": "w32sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm3/w32sm3.json",
+      "type": "application/json",
+      "title": "w32sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm4/w32sm4.json",
+      "type": "application/json",
+      "title": "w32sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm5/w32sm5.json",
+      "type": "application/json",
+      "title": "w32sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm6/w32sm6.json",
+      "type": "application/json",
+      "title": "w32sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm7/w32sm7.json",
+      "type": "application/json",
+      "title": "w32sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm8/w32sm8.json",
+      "type": "application/json",
+      "title": "w32sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w32sm9/w32sm9.json",
+      "type": "application/json",
+      "title": "w32sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm1/w33sm1.json",
+      "type": "application/json",
+      "title": "w33sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm10/w33sm10.json",
+      "type": "application/json",
+      "title": "w33sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm2/w33sm2.json",
+      "type": "application/json",
+      "title": "w33sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm3/w33sm3.json",
+      "type": "application/json",
+      "title": "w33sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm4/w33sm4.json",
+      "type": "application/json",
+      "title": "w33sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm5/w33sm5.json",
+      "type": "application/json",
+      "title": "w33sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm6/w33sm6.json",
+      "type": "application/json",
+      "title": "w33sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm7/w33sm7.json",
+      "type": "application/json",
+      "title": "w33sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm8/w33sm8.json",
+      "type": "application/json",
+      "title": "w33sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w33sm9/w33sm9.json",
+      "type": "application/json",
+      "title": "w33sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm1/w34sm1.json",
+      "type": "application/json",
+      "title": "w34sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm10/w34sm10.json",
+      "type": "application/json",
+      "title": "w34sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm2/w34sm2.json",
+      "type": "application/json",
+      "title": "w34sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm3/w34sm3.json",
+      "type": "application/json",
+      "title": "w34sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm4/w34sm4.json",
+      "type": "application/json",
+      "title": "w34sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm5/w34sm5.json",
+      "type": "application/json",
+      "title": "w34sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm6/w34sm6.json",
+      "type": "application/json",
+      "title": "w34sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm7/w34sm7.json",
+      "type": "application/json",
+      "title": "w34sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm8/w34sm8.json",
+      "type": "application/json",
+      "title": "w34sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w34sm9/w34sm9.json",
+      "type": "application/json",
+      "title": "w34sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm1/w35sm1.json",
+      "type": "application/json",
+      "title": "w35sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm10/w35sm10.json",
+      "type": "application/json",
+      "title": "w35sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm2/w35sm2.json",
+      "type": "application/json",
+      "title": "w35sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm3/w35sm3.json",
+      "type": "application/json",
+      "title": "w35sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm4/w35sm4.json",
+      "type": "application/json",
+      "title": "w35sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm5/w35sm5.json",
+      "type": "application/json",
+      "title": "w35sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm6/w35sm6.json",
+      "type": "application/json",
+      "title": "w35sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm7/w35sm7.json",
+      "type": "application/json",
+      "title": "w35sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm8/w35sm8.json",
+      "type": "application/json",
+      "title": "w35sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w35sm9/w35sm9.json",
+      "type": "application/json",
+      "title": "w35sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm1/w36sm1.json",
+      "type": "application/json",
+      "title": "w36sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm10/w36sm10.json",
+      "type": "application/json",
+      "title": "w36sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm2/w36sm2.json",
+      "type": "application/json",
+      "title": "w36sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm3/w36sm3.json",
+      "type": "application/json",
+      "title": "w36sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm4/w36sm4.json",
+      "type": "application/json",
+      "title": "w36sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm5/w36sm5.json",
+      "type": "application/json",
+      "title": "w36sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm6/w36sm6.json",
+      "type": "application/json",
+      "title": "w36sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm7/w36sm7.json",
+      "type": "application/json",
+      "title": "w36sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm8/w36sm8.json",
+      "type": "application/json",
+      "title": "w36sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w36sm9/w36sm9.json",
+      "type": "application/json",
+      "title": "w36sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm1/w37sm1.json",
+      "type": "application/json",
+      "title": "w37sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm10/w37sm10.json",
+      "type": "application/json",
+      "title": "w37sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm2/w37sm2.json",
+      "type": "application/json",
+      "title": "w37sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm3/w37sm3.json",
+      "type": "application/json",
+      "title": "w37sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm4/w37sm4.json",
+      "type": "application/json",
+      "title": "w37sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm5/w37sm5.json",
+      "type": "application/json",
+      "title": "w37sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm6/w37sm6.json",
+      "type": "application/json",
+      "title": "w37sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm7/w37sm7.json",
+      "type": "application/json",
+      "title": "w37sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm8/w37sm8.json",
+      "type": "application/json",
+      "title": "w37sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w37sm9/w37sm9.json",
+      "type": "application/json",
+      "title": "w37sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm1/w38sm1.json",
+      "type": "application/json",
+      "title": "w38sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm10/w38sm10.json",
+      "type": "application/json",
+      "title": "w38sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm2/w38sm2.json",
+      "type": "application/json",
+      "title": "w38sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm3/w38sm3.json",
+      "type": "application/json",
+      "title": "w38sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm4/w38sm4.json",
+      "type": "application/json",
+      "title": "w38sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm5/w38sm5.json",
+      "type": "application/json",
+      "title": "w38sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm6/w38sm6.json",
+      "type": "application/json",
+      "title": "w38sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm7/w38sm7.json",
+      "type": "application/json",
+      "title": "w38sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm8/w38sm8.json",
+      "type": "application/json",
+      "title": "w38sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w38sm9/w38sm9.json",
+      "type": "application/json",
+      "title": "w38sm9"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm1/w39sm1.json",
+      "type": "application/json",
+      "title": "w39sm1"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm10/w39sm10.json",
+      "type": "application/json",
+      "title": "w39sm10"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm2/w39sm2.json",
+      "type": "application/json",
+      "title": "w39sm2"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm3/w39sm3.json",
+      "type": "application/json",
+      "title": "w39sm3"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm4/w39sm4.json",
+      "type": "application/json",
+      "title": "w39sm4"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm5/w39sm5.json",
+      "type": "application/json",
+      "title": "w39sm5"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm6/w39sm6.json",
+      "type": "application/json",
+      "title": "w39sm6"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm7/w39sm7.json",
+      "type": "application/json",
+      "title": "w39sm7"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm8/w39sm8.json",
+      "type": "application/json",
+      "title": "w39sm8"
+    },
+    {
+      "rel": "item",
+      "href": "./w39sm9/w39sm9.json",
+      "type": "application/json",
+      "title": "w39sm9"
+    }
+  ]
+}

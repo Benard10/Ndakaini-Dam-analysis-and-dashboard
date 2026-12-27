@@ -1,0 +1,4 @@
+scenario,paths,any_quarter_below30_pct,median_lowest_pct,median_quarters_below30
+Baseline,10000,64.78,26.04689378225423,1.0
+Pressure,10000,79.33,22.258419329121043,3.0
+Recovery,10000,51.910000000000004,29.426937985394904,1.0

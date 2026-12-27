@@ -1,0 +1,76 @@
+# Local archives, backups and processing workspaces
+*.zip
+*.7z
+*.tar
+*.tar.gz
+/Data/Archive/
+/Data/Work/
+/results_parallel/
+/trial_parallel/
+/results/
+/trial/
+*.log
+*.jsonl
+*.tmp
+*.part
+*.bak
+*.old
+*.swp
+*~
+.tmp-*
+
+# Python, Jupyter and local environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node, browser tests and local Pages previews
+node_modules/
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+/_site/
+
+# Optional capture intermediates and unused legacy map layers
+/Data/Inputs/Imagery/catchment-rgb.png
+/Data/Inputs/Imagery/catchment-display.png
+/Data/Outputs/Layers/Dashboard/aerial.json
+/Data/Outputs/Layers/Dashboard/terrain.json
+
+# Screenshots created by the dashboard tests
+/dashboard/check[0-9]*.jpg
+/dashboard/future[0-9]*.jpg
+/dashboard/profile-[0-9]*.png
+/dashboard/[0-9]*.jpg
+/dashboard/forest-*.jpg
+/dashboard/expanded*.jpg
+/dashboard/animated-streams.jpg
+/dashboard/catchment.jpg
+/dashboard/full-basin.jpg
+/dashboard/streams.jpg
+/dashboard/updated.jpg
+/dashboard/waves.jpg
+/dashboard/Satelliteout.jpg
+/dashboard/Terrainin.jpg
+/dashboard/Terrainout.jpg
+/dashboard/layers.png
+/dashboard/profile.png
+
+# Operating system and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
