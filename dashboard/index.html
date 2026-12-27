@@ -1,87 +1,702 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ndakaini Dam | Reservoir dashboard</title>
-<link rel="icon" type="image/svg+xml" href="dam.svg">
-<style>/*LIB*/</style>
-<style>/*THEME*/</style>
-<body class="reading"><header><div><div class="brand"><!--DAM_LOGO--><div><h1>Ndakaini Dam</h1><small>Water levels and storage &nbsp; / &nbsp; Murang’a, Kenya</small></div></div><nav id="modes" aria-label="Dashboard view"><button id="storyMode" aria-pressed="true">Story</button><button id="analysisMode" aria-pressed="false">Analysis</button></nav><div class="tools"><button id="export">↓ Export CSV</button><select id="year" aria-label="Year"></select><select id="quarter" aria-label="Quarter"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></div></div></header>
-<div id="story" tabindex="0" role="region" aria-label="Ndakaini Dam story"></div><main><div class="row"><div class="brand"><b id="date"></b><span class="tag" id="status"></span></div><span class="note">History to 2026 · Monte Carlo · 2027–2036</span></div>
-<section class="stats" id="stats"></section>
-<nav id="tabs"><button id="mapTab" class="active">Map</button><button id="sectionTab">Profile &amp; stats</button></nav><div class="grid"><article class="panel mapcard"><div id="map"></div><span id="outlookKey" hidden></span>
-<button id="layersTab" aria-expanded="false" aria-controls="layerPanel"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Layers <span aria-hidden="true">⌄</span></button>
-<div id="layerPanel" role="region" aria-label="Map controls" hidden>
-<div class="mapActions"><button id="expand" aria-pressed="false">Expand</button><button id="home">Fit dam</button><button id="basinToggle" aria-pressed="false">Catchment</button></div>
-<div class="mapBase"><label for="base">Basemap</label><select id="base" autocomplete="off" aria-label="Basemap"><option>Terrain + satellite</option><option>Terrain</option><option selected value="Satellite">Satellite + OpenFreeMap</option><option value="Plain">Satellite only</option></select></div>
-<div class="layerOptions">
-<label><input type="checkbox" id="water" checked> Estimated water area</label>
-<label title="Ripples illustrate movement on the water surface."><input id="waves" type="checkbox" checked> Waves</label>
-<label style="grid-column:1/-1;color:#ff93e6"><input type="checkbox" id="outlookToggle" autocomplete="off"> Q1 2027 shoreline</label>
-<label style="grid-column:1/-1"><input type="checkbox" id="catchmentPolygon" autocomplete="off"> Catchment boundary <span aria-hidden="true" style="width:16px;height:10px;border:2px solid #ffe461;background:#50ceba40;border-radius:2px"></span></label>
-<label style="grid-column:1/-1"><input type="checkbox" id="forestToggle" autocomplete="off"> Aberdare Forest Reserve <span aria-hidden="true" style="width:16px;height:10px;border:2px solid #8aff9d;background:#4ed38138;border-radius:2px"></span></label>
-<label class="sectionOption"><input type="checkbox" checked id="line"> N–S section</label>
-<label><input type="checkbox" id="streams" checked> Streams</label>
-<label><input type="checkbox" id="flowLabels" checked> Labels</label>
-<button id="motion" title="The highlights show direction. Their speed is for illustration only.">Pause flow</button>
-</div>
-<div class="mapFoot"><span><i>▧</i> Dam margin boundary</span><span id="source"></span></div>
-</div><aside id="basinInfo"><h2>Mapped catchment</h2><div id="forestShare"></div><div id="hydroStats"></div><div class="flowkey"><b>&#9644; Inflow paths</b> &nbsp; <em>&#9644; Downstream</em> &nbsp; <span>&#9644; Divide</span></div><small>The climate data end in 2021. No measured release data were available.</small></aside></article>
-<div class="right"><article class="panel pad"><div class="row"><h2>Cross-section</h2><small>N → S · metres</small></div><svg id="profile" class="chart"></svg><div class="note">Estimated reservoir bed · Dotted profile from terrain data</div></article>
-<article class="panel pad"><div class="row"><h2 id="summary"></h2><small id="count"></small></div><div id="details" class="details"></div></article></div></div>
-<article class="panel pad"><div class="row"><h2>Quarterly trend</h2><div class="tools"><small>● History &nbsp; <span style="color:#62dcf1">● Outlook</span> &nbsp; <span style="color:#ffbb75">○ Gap filled</span></small><select id="metric" aria-label="History measure"></select></div></div><svg class="chart" id="history"></svg>
-<div class="playback"><button id="prev" aria-label="Previous quarter">◀</button><select id="scenario" aria-label="2027–2036 scenario" hidden autocomplete="off"><option value="example" selected>Selected run</option><option value="Baseline">Baseline</option><option value="Pressure">Pressure</option><option value="Recovery">Recovery</option></select><input id="range" aria-label="Quarter timeline" type="range" min="0" max="107"><button id="next" aria-label="Next quarter">▶</button><select id="speed" aria-label="Playback speed" autocomplete="off"><option value="0">Paused</option><option value="1600" selected>0.5×</option><option value="800">1×</option><option value="400">2×</option></select></div></article>
-<div id="warn"></div><details><summary>Data sources<span class="sourceLong">, model assumptions and limitations</span></summary>
-<h3>Monte Carlo outlook · 2027–2036</h3><p>I simulated 10,000 paths per scenario from provisional Q4 2026 storage. The simulation uses all 68 quarters from 2010 through 2026, including nine interpolated values and the provisional final quarter. These provide 67 consecutive changes. Each new quarter samples an earlier deviation from the same season, with a 75% chance of continuing a sequence when the following observation is available. The historical tests use only accepted satellite estimates as starting points and targets.</p>
-<p>Pressure and Recovery subtract or add 10% of the historical residual standard deviation each quarter. Both use the same random draws as Baseline. These assumptions are sensitivity tests. They do not separately model climate, transfers, population or distribution losses.</p>
-<p>Analysis opens with run 9,183 from chapter 17. The chart, map and profile follow its 40 quarters. Select Baseline, Pressure or Recovery to see quarterly medians with bands covering the middle 50% and 90% of simulated values. P05 and P95 are the fifth and 95th percentiles. The 90% range covered 28 of 33 satellite estimates in one-quarter tests. The 30% threshold is an illustrative reference for low storage. The share below it counts simulated outcomes within a scenario. No ten-year validation is available. The pink overlay marks the Q1 2027 shoreline for the selected outlook. <a href="https://numiqo.com/tutorial/monte-carlo-simulation" target="_blank" rel="noopener">Monte Carlo simulation tutorial</a></p>
-<h3>Rainfall, tree cover and changes in storage</h3>
-<p>I weighted <a href="https://www.chc.ucsb.edu/data/chirps3" target="_blank" rel="noopener">CHIRPS v3</a> rainfall by each grid cell’s share of the catchment and compared the combined October and November totals with the 1991–2020 average for those months. The comparison excludes December because the 2026 records were incomplete. The 22.5% shortfall describes rainfall alone. The separate TerraClimate runoff series ends in 2021.</p>
-<p>I used the <a href="https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13" target="_blank" rel="noopener">Hansen dataset</a> to estimate tree-cover loss across the catchment and within the part of the gazetted reserve that drains into the reservoir. The series ends in 2025. Loss can include plantation rotations and other disturbances. <a href="https://ppra.go.ke/?mdocs-file=15660#page=3" target="_blank" rel="noopener">Kimakia tender records</a> document proposed timber sales but do not confirm whether harvesting took place within the catchment. <a href="https://jsre.jkuat.ac.ke/index.php/jsre/article/download/190/146/1854#page=14" target="_blank" rel="noopener">Njoroge and colleagues</a> studied a smaller upstream area over 1950–2018. Their estimates for land use and climate cannot be applied to the current decline.</p>
-<p>For 13 years with satellite estimates for both quarters, I compared the change in water level from Q3 to Q4 with October–November rainfall and the previous year’s tree-cover loss within the reserve. The partial rank correlations were −0.12 and −0.07, respectively. For each correlation, omitting a single year could reverse the sign. I tested three water-index thresholds to see how the choice of shoreline affected the estimated decline. This test cannot confirm the shape or depth of the reservoir bed.</p>
-<p><a href="https://www.kbc.co.ke/water-rationing-in-nairobi-and-environs-over-low-water-levels-at-ndakaini/" target="_blank" rel="noopener">Nairobi Water’s November warning</a> and the <a href="https://peopledaily.digital/insights/nairobi-water-shortage-why-ongoing-rain-in-the-capital-isnt-filling-ndakaini-dam" target="_blank" rel="noopener">December briefing</a> provide context. The flow chart assumes the reported figures are simultaneous cubic metres per second and remain constant. Units and duration remain unconfirmed. These scenarios are excluded from measured flows.</p>
-<h3>Historical storage and Nairobi’s water supply</h3>
-<p>I reviewed 42 individual Sentinel-2 passes from late 2019 and 2026. The 10 December 2019 pass had no usable pixels over the dam. On 15 December, the detected water area was 2.2856 km² with 91.8% usable coverage. The 13 December 2026 pass indicated 44.51% storage. The pass on 20 December had only 37.9% usable coverage. The notebook compares these dates with the published readings and tests how much the unusual 1 October 2026 image affected the quarterly estimate.</p>
-<p>I reviewed reports available on 26 December 2026. The historical chart uses dated reports and leaves gaps where comparable readings were unavailable. The December 2025 percentage is approximate. The 2026 fourth quarter was still in progress at the time of this review.</p>
-<p><a href="https://www.businessdailyafrica.com/news/Costly-water-in-city-as-rationing-set-to-intensify/539546-3910480-format-xhtml-150edlf/index.html" target="_blank" rel="noopener">Business Daily, 1 May 2017</a> reported 21% storage. <a href="https://www.the-star.co.ke/news/2019-12-13-ndakaini-dam-almost-full-and-sasumua-spilling-say-dam-coordinators" target="_blank" rel="noopener">The Star, 13 December 2019</a> quoted the dam coordinator on the April and December 2017 levels and the 11 December 2019 reading. These accounts differ from the 42% figure recalled in <a href="https://nation.africa/kenya/counties/nairobi/nairobi-stares-at-water-crisis-as-ndakaini-dam-levels-fall-11250566" target="_blank" rel="noopener">Daily Nation, 15 December 2026</a>. I used the contemporary 2017 figure and the coordinator’s dated account.</p>
-<p><a href="https://www.the-star.co.ke/news/2019-12-10-water-rationing-to-persist-in-nairobi-despite-dams-filling-up" target="_blank" rel="noopener">The Star, 10 December 2019</a> reported ongoing rationing. Kenya News Agency documented <a href="https://www.kenyanews.go.ke/residents-warned-of-possible-floods-as-ndakaini-dam-spills-off/" target="_blank" rel="noopener">the December 2019 spill</a> and <a href="https://www.kenyanews.go.ke/nairobi-to-experience-water-shortage/" target="_blank" rel="noopener">69% storage on 7 December 2021</a>.</p>
-<p>NTV Kenya reported the <a href="https://ntvkenya.co.ke/news/nairobi-water-rolls-out-new-rationing-schedule-as-city-faces-worsening-shortages/" target="_blank" rel="noopener">December 2026 rationing programme</a> and the <a href="https://ntvkenya.co.ke/news/water-restored-in-dandora-estates-as-nairobi-faces-worsening-shortage/" target="_blank" rel="noopener">20 December reservoir reading, prior-year comparison and production figures</a>. The 35% cut applies to two treatment plants. The estimated citywide shortfall is 950 minus 710 million litres per day, or 25.3% of demand. Nairobi Water’s 84% supply share and the reservoir’s estimated 84% fill in December 2025 refer to different quantities.</p>
-<p>The Daily Nation report of 15 December 2026 also cites an estimated 40% non-revenue water share. This measure includes physical and commercial losses and cannot be added to the production shortfall.</p><p>I calculated year-to-year rankings and quarter-to-quarter changes before rounding. For the annual chart, each bar gives estimated fourth-quarter storage as a percentage of design capacity. The comparison with dated readings is a preliminary check. Rapid changes within a quarter, water classification and assumed reservoir geometry can all affect the differences. Validation requires observations on matching dates.</p>
-<h3>Map layers and data sources</h3>
-<dl id="mapSources">
-<dt>Dam boundary</dt><dd>I used the mapped reservoir outline in <code>Data/Inputs/Vector/Ndakaini Dam.shp</code> as the fixed boundary for measuring water area and locating stream inlets.</dd>
-<dt>Streams and inlets</dt><dd>I generated the stream network from Google’s <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1" target="_blank" rel="noopener">GEM-15 v1.1 digital terrain model (DTM)</a> at 15 m resolution by tracing downhill flow. I then aligned the five inlets with the mapped dam boundary. The results are in <code>streams.geojson</code> and <code>crossings.geojson</code>.</dd>
-<dt>River catchment</dt><dd>I used the same terrain model to delineate the combined area draining to Ndakaini through its rivers, tributaries and smaller drainage paths. The yellow boundary in <code>catchment.geojson</code> encloses 71.79 km², including the reservoir.</dd>
-<dt>Roads and place names</dt><dd>Roads and place names come from <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> using &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> and &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</dd>
-<dt>Water extent, level and storage</dt><dd>I estimated quarterly water area from <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance" target="_blank" rel="noopener">Landsat</a> and <a href="https://sentiwiki.copernicus.eu/web/s2-mission" target="_blank" rel="noopener">Sentinel-2</a> imagery. I modelled the shoreline, water level and storage from those areas using the dam’s design figures and an assumed depth.</dd>
-<dt>Inflow and downstream route</dt><dd>I estimated inflow from <a href="https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE" target="_blank" rel="noopener">TerraClimate</a> runoff and used the DTM to map a possible downstream route in <code>downstream.geojson</code>. No discharge measurements were available for that route.</dd>
-</dl>
-<h3>Dam history and water supply</h3>
-<p>I used <a href="https://nairobiwater.co.ke/thika-dam/" target="_blank" rel="noopener">Nairobi Water’s Thika Dam profile</a> for the completion date, storage capacity, main rivers and the route to Ng’ethu treatment works. The five mapped inflows mark where streams enter the reservoir. Several streams may belong to the same river system.</p>
-<h3>How I estimated the water area</h3>
-<p>I used <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance" target="_blank" rel="noopener">USGS Landsat</a> images from 2010 to 2015 and <a href="https://sentiwiki.copernicus.eu/web/s2-mission" target="_blank" rel="noopener">Copernicus Sentinel-2</a> images from 2016 to 2026. Each quarter covers three months. The annual averages include estimates for nine quarters with gaps in the satellite record.</p>
-<p>I contracted the reservoir boundary to match each quarter’s estimated water area. The resulting shoreline is approximate.</p>
-<p>I calculated the modified normalised difference water index (MNDWI) from green and shortwave infrared reflectance and classified each 20 m × 20 m grid cell as water if its median index exceeded 0.05. Both shoreline maps use the same satellite background. The opening map combines imagery from January 2023 with the estimated water extent for October–December 2026.</p>
-<h3>How I checked the year-end trend</h3>
-<p>I used linear interpolation to fill gaps in the surface area estimates before calculating water levels and storage. Water levels fell between the third and fourth quarters in 13 of 17 years. Excluding the three years with a gap in either quarter left 11 of 14 years with a decline.</p>
-<h3>How I calculated water level and storage</h3>
-<p>The <a href="https://www.awwda.go.ke/downloads/2026/10/Volume%201%20-%20Master%20Plan%20Main%20Report.pdf#page=61" target="_blank" rel="noopener">Nairobi water master plan, Table 2-3, printed page 2-6 (PDF page 61)</a>, gives a full supply elevation of 2,041 m, a surface area of 2.8 km² and a capacity of 70 million cubic metres. The <a href="https://documents1.worldbank.org/curated/en/816271492308149211/pdf/INSP-Kenya-Report-03302017.pdf#page=108" target="_blank" rel="noopener">2017 World Bank report, Table 2-7 (PDF page 108)</a>, lists the same full supply level.</p>
-<p>The abbreviation AOD means above Ordnance Datum, the reference level used to report elevation. I subtracted an assumed depth of 63 m to obtain a bed elevation of 1,978 m. The north–south profile plots elevation against horizontal distance in metres.</p>
-<p>The ratio <em>r</em> is the estimated water surface area divided by the full reservoir area of 2.8 km². I assumed a V-shaped valley for the cross-section because no depth survey was available to verify the shape of the bed.</p><p>Estimated water level (m) = 1,978 + 63 × √r<br>Estimated storage (million cubic metres) = 70 × r<sup>1.5</sup></p>
-<h3>How I mapped the catchment</h3>
-<p>I used an experimental terrain grid with 15 m spacing to trace the drainage divide. The mapped catchment covers 71.79 km², including the reservoir. Nairobi Water reports 75 km². The available records do not explain the difference. I used the mapped area for the calculations.</p>
-<p>To trace downhill flow paths, I used <a href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1" target="_blank" rel="noopener">Google’s GEM-15 v1.1 terrain model</a> with the reservoir surface set to 2,041 m. The dotted line on the cross-section shows this adjusted surface. Each mapped stream begins where the upstream drainage area reaches 0.5 km². Wider lines indicate larger drainage areas.</p>
-<p>The green outline comes from the <a href="https://www.arcgis.com/home/item.html?id=1840df8b60aa4b7c8ee553e9c19dd205" target="_blank" rel="noopener">Kenya Forest Service gazetted forest dataset, published through RCMRD</a> (features 124, 142 and 145). I calculated the forest share using the whole catchment, including the reservoir. The boundary marks the legal extent of the reserve, where tree cover can change over time.</p>
-<h3>What the flow estimates mean</h3>
-<p>I used <a href="https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE" target="_blank" rel="noopener">TerraClimate runoff data</a> for 2010 to 2021. The model assumes that runoff reaches the reservoir within the same month. It excludes rainfall directly on the reservoir and transfers through pipes or tunnels. Each quarterly estimate is compared with the average for the same quarter over those twelve years.</p>
-<p>To estimate average inflow in cubic metres per second, I multiplied the quarterly runoff depth in metres by the contributing land area (68.99 km² expressed in square metres), then divided the volume by the number of seconds in the quarter.</p>
-<div id="flowDetails"></div>
-<p>The moving highlights indicate the likely direction of flow. The ripples are illustrative. Neither animation represents measured speed or discharge. No release records were available to calculate an outflow rate. Select a stream or inlet to see how much land drains to it.</p>
-<h3>Calculations and results</h3>
-<p>The notebook <strong>Ndakaini_Dam_Water_Security_2010_2036.ipynb</strong> documents the calculations. Sections 2 and 6 cover storage and the valley profile. Sections 3–4.1 explain how I processed satellite imagery and filled gaps. Sections 12–13 cover catchment boundaries and flow. Choose Export CSV in Analysis to download the 68 quarterly estimates in Ndakaini_quarterly.csv.</p>
-<h3>Map imagery and credits</h3>
-<p>I used the <a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noopener">ESA WorldCover 2021 satellite composite</a> for the wider area and a contrast-enhanced image from 28 January 2023 for the close-up. The map contains modified Copernicus Sentinel data (2023). Google produced GEM-15 under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. I adapted it to show drainage and shaded terrain.</p>
-</details></main>
-<aside id="dock" hidden>
-<div class="dockbar"><strong id="when"></strong><div id="transport"></div><select id="choosePlot" aria-label="Chart"><option value="section">Profile</option><option value="trend">History</option><option value="flow">Inflow</option></select><button id="fold">Hide charts</button></div>
-<div class="plots" data-view="section"><div id="trendSlot"></div><div id="profileSlot"></div><article class="panel" id="flowSlot"><div class="row"><h2>Estimated inflow</h2><b id="flowValue"></b></div><svg class="chart" id="flowGraph" aria-label="Runoff-derived quarterly inflow"></svg><small>Based on runoff from 2010 to 2021</small></article></div>
-</aside>
-<script>/*APP*/</script></html>
-
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ndakaini Dam | Reservoir dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="dam.svg" />
+    <style>
+      /*LIB*/
+    </style>
+    <style>
+      /*THEME*/
+    </style>
+  </head>
+  <body class="reading">
+    <header>
+      <div>
+        <div class="brand">
+          <!--DAM_LOGO-->
+          <div>
+            <h1>Ndakaini Dam</h1>
+            <small>Water levels and storage &nbsp; / &nbsp; Murang’a, Kenya</small>
+          </div>
+        </div>
+        <nav id="modes" aria-label="Dashboard view">
+          <button id="storyMode" aria-pressed="true">Story</button>
+          <button id="analysisMode" aria-pressed="false">Analysis</button>
+        </nav>
+        <div class="tools">
+          <button id="export">↓ Export CSV</button>
+          <select id="year" aria-label="Year"></select>
+          <select id="quarter" aria-label="Quarter">
+            <option>Q1</option>
+            <option>Q2</option>
+            <option>Q3</option>
+            <option>Q4</option>
+          </select>
+        </div>
+      </div>
+    </header>
+    <div id="story" tabindex="0" role="region" aria-label="Ndakaini Dam story"></div>
+    <main>
+      <div class="row">
+        <div class="brand">
+          <b id="date"></b>
+          <span class="tag" id="status"></span>
+        </div>
+        <span class="note">History to 2026 · Monte Carlo · 2027–2036</span>
+      </div>
+      <section class="stats" id="stats"></section>
+      <nav id="tabs" aria-label="Analysis view">
+        <button id="mapTab" class="active">Map</button>
+        <button id="sectionTab">Profile &amp; stats</button>
+      </nav>
+      <div class="grid">
+        <article class="panel mapcard">
+          <div id="map"></div>
+          <span id="outlookKey" hidden></span>
+          <button id="layersTab" aria-expanded="false" aria-controls="layerPanel">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+            </svg>
+            Layers
+            <span aria-hidden="true">⌄</span>
+          </button>
+          <div id="layerPanel" role="region" aria-label="Map controls" hidden>
+            <div class="mapActions">
+              <button id="expand" aria-pressed="false">Expand</button>
+              <button id="home">Fit dam</button>
+              <button id="basinToggle" aria-pressed="false">Catchment</button>
+            </div>
+            <div class="mapBase">
+              <label for="base">Basemap</label>
+              <select id="base" autocomplete="off" aria-label="Basemap">
+                <option>Terrain + satellite</option>
+                <option>Terrain</option>
+                <option selected value="Satellite">Satellite + OpenFreeMap</option>
+                <option value="Plain">Satellite only</option>
+              </select>
+            </div>
+            <div class="layerOptions">
+              <label>
+                <input type="checkbox" id="water" checked />
+                Estimated water area
+              </label>
+              <label title="Ripples illustrate movement on the water surface.">
+                <input id="waves" type="checkbox" checked />
+                Waves
+              </label>
+              <label style="grid-column: 1/-1; color: #ff93e6">
+                <input type="checkbox" id="outlookToggle" autocomplete="off" />
+                Q1 2027 shoreline
+              </label>
+              <label style="grid-column: 1/-1">
+                <input type="checkbox" id="catchmentPolygon" autocomplete="off" />
+                Catchment boundary
+                <span
+                  aria-hidden="true"
+                  style="
+                    width: 16px;
+                    height: 10px;
+                    border: 2px solid #ffe461;
+                    background: #50ceba40;
+                    border-radius: 2px;
+                  "
+                ></span>
+              </label>
+              <label style="grid-column: 1/-1">
+                <input type="checkbox" id="forestToggle" autocomplete="off" />
+                Aberdare Forest Reserve
+                <span
+                  aria-hidden="true"
+                  style="
+                    width: 16px;
+                    height: 10px;
+                    border: 2px solid #8aff9d;
+                    background: #4ed38138;
+                    border-radius: 2px;
+                  "
+                ></span>
+              </label>
+              <label class="sectionOption">
+                <input type="checkbox" checked id="line" />
+                N–S section
+              </label>
+              <label>
+                <input type="checkbox" id="streams" checked />
+                Streams
+              </label>
+              <label>
+                <input type="checkbox" id="flowLabels" checked />
+                Labels
+              </label>
+              <button
+                id="motion"
+                title="The highlights show direction. Their speed is for illustration only."
+              >
+                Pause flow
+              </button>
+            </div>
+            <div class="mapFoot">
+              <span>
+                <i>▧</i>
+                Dam margin boundary
+              </span>
+              <span id="source"></span>
+            </div>
+          </div>
+          <aside id="basinInfo">
+            <h2>Mapped catchment</h2>
+            <div id="forestShare"></div>
+            <div id="hydroStats"></div>
+            <div class="flowkey">
+              <b>&#9644; Inflow paths</b>
+              &nbsp;
+              <em>&#9644; Downstream</em>
+              &nbsp;
+              <span>&#9644; Divide</span>
+            </div>
+            <small>The climate data end in 2021. No measured release data were available.</small>
+          </aside>
+        </article>
+        <div class="right">
+          <article class="panel pad">
+            <div class="row">
+              <h2>Cross-section</h2>
+              <small>N → S · metres</small>
+            </div>
+            <svg
+              id="profile"
+              class="chart"
+              role="img"
+              aria-label="North-south reservoir cross-section"
+            ></svg>
+            <div class="note">Estimated reservoir bed · Dotted profile from terrain data</div>
+          </article>
+          <article class="panel pad">
+            <div class="row">
+              <h2 id="summary"></h2>
+              <small id="count"></small>
+            </div>
+            <div id="details" class="details"></div>
+          </article>
+        </div>
+      </div>
+      <article class="panel pad">
+        <div class="row">
+          <h2>Quarterly trend</h2>
+          <div class="tools">
+            <small>
+              ● History &nbsp;
+              <span style="color: #62dcf1">● Outlook</span>
+              &nbsp;
+              <span style="color: #ffbb75">○ Gap filled</span>
+            </small>
+            <select id="metric" aria-label="History measure"></select>
+          </div>
+        </div>
+        <svg class="chart" id="history" role="img" aria-label="Quarterly reservoir trend"></svg>
+        <div class="playback">
+          <button id="prev" aria-label="Previous quarter">◀</button>
+          <select id="scenario" aria-label="2027–2036 scenario" hidden autocomplete="off">
+            <option value="example" selected>Selected run</option>
+            <option value="Baseline">Baseline</option>
+            <option value="Pressure">Pressure</option>
+            <option value="Recovery">Recovery</option>
+          </select>
+          <input id="range" aria-label="Quarter timeline" type="range" min="0" max="107" />
+          <button id="next" aria-label="Next quarter">▶</button>
+          <select id="speed" aria-label="Playback speed" autocomplete="off">
+            <option value="0">Paused</option>
+            <option value="1600" selected>0.5×</option>
+            <option value="800">1×</option>
+            <option value="400">2×</option>
+          </select>
+        </div>
+      </article>
+      <div id="warn"></div>
+      <details>
+        <summary>
+          Data sources
+          <span class="sourceLong">, model assumptions and limitations</span>
+        </summary>
+        <h3>Monte Carlo outlook · 2027–2036</h3>
+        <p>
+          I simulated 10,000 paths per scenario from provisional Q4 2026 storage. The simulation
+          uses all 68 quarters from 2010 through 2026, including nine interpolated values and the
+          provisional final quarter. These provide 67 consecutive changes. Each new quarter samples
+          an earlier deviation from the same season, with a 75% chance of continuing a sequence when
+          the following observation is available. The historical tests use only accepted satellite
+          estimates as starting points and targets.
+        </p>
+        <p>
+          Pressure and Recovery subtract or add 10% of the historical residual standard deviation
+          each quarter. Both use the same random draws as Baseline. These assumptions are
+          sensitivity tests. They do not separately model climate, transfers, population or
+          distribution losses.
+        </p>
+        <p>
+          Analysis opens with run 9,183 from chapter 17. The chart, map and profile follow its 40
+          quarters. Select Baseline, Pressure or Recovery to see quarterly medians with bands
+          covering the middle 50% and 90% of simulated values. P05 and P95 are the fifth and 95th
+          percentiles. The 90% range covered 28 of 33 satellite estimates in one-quarter tests. The
+          30% threshold is an illustrative reference for low storage. The share below it counts
+          simulated outcomes within a scenario. No ten-year validation is available. The pink
+          overlay marks the Q1 2027 shoreline for the selected outlook.
+          <a
+            href="https://numiqo.com/tutorial/monte-carlo-simulation"
+            target="_blank"
+            rel="noopener"
+          >
+            Monte Carlo simulation tutorial
+          </a>
+        </p>
+        <h3>Rainfall, tree cover and changes in storage</h3>
+        <p>
+          I weighted
+          <a href="https://www.chc.ucsb.edu/data/chirps3" target="_blank" rel="noopener">
+            CHIRPS v3
+          </a>
+          rainfall by each grid cell’s share of the catchment and compared the combined October and
+          November totals with the 1991–2020 average for those months. The comparison excludes
+          December because the 2026 records were incomplete. The 22.5% shortfall describes rainfall
+          alone. The separate TerraClimate runoff series ends in 2021.
+        </p>
+        <p>
+          I used the
+          <a
+            href="https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13"
+            target="_blank"
+            rel="noopener"
+          >
+            Hansen dataset
+          </a>
+          to estimate tree-cover loss across the catchment and within the part of the gazetted
+          reserve that drains into the reservoir. The series ends in 2025. Loss can include
+          plantation rotations and other disturbances.
+          <a href="https://ppra.go.ke/?mdocs-file=15660#page=3" target="_blank" rel="noopener">
+            Kimakia tender records
+          </a>
+          document proposed timber sales but do not confirm whether harvesting took place within the
+          catchment.
+          <a
+            href="https://jsre.jkuat.ac.ke/index.php/jsre/article/download/190/146/1854#page=14"
+            target="_blank"
+            rel="noopener"
+          >
+            Njoroge and colleagues
+          </a>
+          studied a smaller upstream area over 1950–2018. Their estimates for land use and climate
+          cannot be applied to the current decline.
+        </p>
+        <p>
+          For 13 years with satellite estimates for both quarters, I compared the change in water
+          level from Q3 to Q4 with October–November rainfall and the previous year’s tree-cover loss
+          within the reserve. The partial rank correlations were −0.12 and −0.07, respectively. For
+          each correlation, omitting a single year could reverse the sign. I tested three
+          water-index thresholds to see how the choice of shoreline affected the estimated decline.
+          This test cannot confirm the shape or depth of the reservoir bed.
+        </p>
+        <p>
+          <a
+            href="https://www.kbc.co.ke/water-rationing-in-nairobi-and-environs-over-low-water-levels-at-ndakaini/"
+            target="_blank"
+            rel="noopener"
+          >
+            Nairobi Water’s November warning
+          </a>
+          and the
+          <a
+            href="https://peopledaily.digital/insights/nairobi-water-shortage-why-ongoing-rain-in-the-capital-isnt-filling-ndakaini-dam"
+            target="_blank"
+            rel="noopener"
+          >
+            December briefing
+          </a>
+          provide context. The flow chart assumes the reported figures are simultaneous cubic metres
+          per second and remain constant. Units and duration remain unconfirmed. These scenarios are
+          excluded from measured flows.
+        </p>
+        <h3>Historical storage and Nairobi’s water supply</h3>
+        <p>
+          I reviewed 42 individual Sentinel-2 passes from late 2019 and 2026. The 10 December 2019
+          pass had no usable pixels over the dam. On 15 December, the detected water area was 2.2856
+          km² with 91.8% usable coverage. The 13 December 2026 pass indicated 44.51% storage. The
+          pass on 20 December had only 37.9% usable coverage. The notebook compares these dates with
+          the published readings and tests how much the unusual 1 October 2026 image affected the
+          quarterly estimate.
+        </p>
+        <p>
+          I reviewed reports available on 26 December 2026. The historical chart uses dated reports
+          and leaves gaps where comparable readings were unavailable. The December 2025 percentage
+          is approximate. The 2026 fourth quarter was still in progress at the time of this review.
+        </p>
+        <p>
+          <a
+            href="https://www.businessdailyafrica.com/news/Costly-water-in-city-as-rationing-set-to-intensify/539546-3910480-format-xhtml-150edlf/index.html"
+            target="_blank"
+            rel="noopener"
+          >
+            Business Daily, 1 May 2017
+          </a>
+          reported 21% storage.
+          <a
+            href="https://www.the-star.co.ke/news/2019-12-13-ndakaini-dam-almost-full-and-sasumua-spilling-say-dam-coordinators"
+            target="_blank"
+            rel="noopener"
+          >
+            The Star, 13 December 2019
+          </a>
+          quoted the dam coordinator on the April and December 2017 levels and the 11 December 2019
+          reading. These accounts differ from the 42% figure recalled in
+          <a
+            href="https://nation.africa/kenya/counties/nairobi/nairobi-stares-at-water-crisis-as-ndakaini-dam-levels-fall-11250566"
+            target="_blank"
+            rel="noopener"
+          >
+            Daily Nation, 15 December 2026
+          </a>
+          . I used the contemporary 2017 figure and the coordinator’s dated account.
+        </p>
+        <p>
+          <a
+            href="https://www.the-star.co.ke/news/2019-12-10-water-rationing-to-persist-in-nairobi-despite-dams-filling-up"
+            target="_blank"
+            rel="noopener"
+          >
+            The Star, 10 December 2019
+          </a>
+          reported ongoing rationing. Kenya News Agency documented
+          <a
+            href="https://www.kenyanews.go.ke/residents-warned-of-possible-floods-as-ndakaini-dam-spills-off/"
+            target="_blank"
+            rel="noopener"
+          >
+            the December 2019 spill
+          </a>
+          and
+          <a
+            href="https://www.kenyanews.go.ke/nairobi-to-experience-water-shortage/"
+            target="_blank"
+            rel="noopener"
+          >
+            69% storage on 7 December 2021
+          </a>
+          .
+        </p>
+        <p>
+          NTV Kenya reported the
+          <a
+            href="https://ntvkenya.co.ke/news/nairobi-water-rolls-out-new-rationing-schedule-as-city-faces-worsening-shortages/"
+            target="_blank"
+            rel="noopener"
+          >
+            December 2026 rationing programme
+          </a>
+          and the
+          <a
+            href="https://ntvkenya.co.ke/news/water-restored-in-dandora-estates-as-nairobi-faces-worsening-shortage/"
+            target="_blank"
+            rel="noopener"
+          >
+            20 December reservoir reading, prior-year comparison and production figures
+          </a>
+          . The 35% cut applies to two treatment plants. The estimated citywide shortfall is 950
+          minus 710 million litres per day, or 25.3% of demand. Nairobi Water’s 84% supply share and
+          the reservoir’s estimated 84% fill in December 2025 refer to different quantities.
+        </p>
+        <p>
+          The Daily Nation report of 15 December 2026 also cites an estimated 40% non-revenue water
+          share. This measure includes physical and commercial losses and cannot be added to the
+          production shortfall.
+        </p>
+        <p>
+          I calculated year-to-year rankings and quarter-to-quarter changes before rounding. For the
+          annual chart, each bar gives estimated fourth-quarter storage as a percentage of design
+          capacity. The comparison with dated readings is a preliminary check. Rapid changes within
+          a quarter, water classification and assumed reservoir geometry can all affect the
+          differences. Validation requires observations on matching dates.
+        </p>
+        <h3>Map layers and data sources</h3>
+        <dl id="mapSources">
+          <dt>Dam boundary</dt>
+          <dd>
+            I used the mapped reservoir outline in
+            <code>Data/Inputs/Vector/Ndakaini Dam.shp</code>
+            as the fixed boundary for measuring water area and locating stream inlets.
+          </dd>
+          <dt>Streams and inlets</dt>
+          <dd>
+            I generated the stream network from Google’s
+            <a
+              href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1"
+              target="_blank"
+              rel="noopener"
+            >
+              GEM-15 v1.1 digital terrain model (DTM)
+            </a>
+            at 15 m resolution by tracing downhill flow. I then aligned the five inlets with the
+            mapped dam boundary. The results are in
+            <code>streams.geojson</code>
+            and
+            <code>crossings.geojson</code>
+            .
+          </dd>
+          <dt>River catchment</dt>
+          <dd>
+            I used the same terrain model to delineate the combined area draining to Ndakaini
+            through its rivers, tributaries and smaller drainage paths. The yellow boundary in
+            <code>catchment.geojson</code>
+            encloses 71.79 km², including the reservoir.
+          </dd>
+          <dt>Roads and place names</dt>
+          <dd>
+            Roads and place names come from
+            <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>
+            using &copy;
+            <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>
+            and &copy;
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+              OpenStreetMap contributors
+            </a>
+            .
+          </dd>
+          <dt>Water extent, level and storage</dt>
+          <dd>
+            I estimated quarterly water area from
+            <a
+              href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance"
+              target="_blank"
+              rel="noopener"
+            >
+              Landsat
+            </a>
+            and
+            <a href="https://sentiwiki.copernicus.eu/web/s2-mission" target="_blank" rel="noopener">
+              Sentinel-2
+            </a>
+            imagery. I modelled the shoreline, water level and storage from those areas using the
+            dam’s design figures and an assumed depth.
+          </dd>
+          <dt>Inflow and downstream route</dt>
+          <dd>
+            I estimated inflow from
+            <a
+              href="https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE"
+              target="_blank"
+              rel="noopener"
+            >
+              TerraClimate
+            </a>
+            runoff and used the DTM to map a possible downstream route in
+            <code>downstream.geojson</code>
+            . No discharge measurements were available for that route.
+          </dd>
+        </dl>
+        <h3>Dam history and water supply</h3>
+        <p>
+          I used
+          <a href="https://nairobiwater.co.ke/thika-dam/" target="_blank" rel="noopener">
+            Nairobi Water’s Thika Dam profile
+          </a>
+          for the completion date, storage capacity, main rivers and the route to Ng’ethu treatment
+          works. The five mapped inflows mark where streams enter the reservoir. Several streams may
+          belong to the same river system.
+        </p>
+        <h3>How I estimated the water area</h3>
+        <p>
+          I used
+          <a
+            href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance"
+            target="_blank"
+            rel="noopener"
+          >
+            USGS Landsat
+          </a>
+          images from 2010 to 2015 and
+          <a href="https://sentiwiki.copernicus.eu/web/s2-mission" target="_blank" rel="noopener">
+            Copernicus Sentinel-2
+          </a>
+          images from 2016 to 2026. Each quarter covers three months. The annual averages include
+          estimates for nine quarters with gaps in the satellite record.
+        </p>
+        <p>
+          I contracted the reservoir boundary to match each quarter’s estimated water area. The
+          resulting shoreline is approximate.
+        </p>
+        <p>
+          I calculated the modified normalised difference water index (MNDWI) from green and
+          shortwave infrared reflectance and classified each 20 m × 20 m grid cell as water if its
+          median index exceeded 0.05. Both shoreline maps use the same satellite background. The
+          opening map combines imagery from January 2023 with the estimated water extent for
+          October–December 2026.
+        </p>
+        <h3>How I checked the year-end trend</h3>
+        <p>
+          I used linear interpolation to fill gaps in the surface area estimates before calculating
+          water levels and storage. Water levels fell between the third and fourth quarters in 13 of
+          17 years. Excluding the three years with a gap in either quarter left 11 of 14 years with
+          a decline.
+        </p>
+        <h3>How I calculated water level and storage</h3>
+        <p>
+          The
+          <a
+            href="https://www.awwda.go.ke/downloads/2026/10/Volume%201%20-%20Master%20Plan%20Main%20Report.pdf#page=61"
+            target="_blank"
+            rel="noopener"
+          >
+            Nairobi water master plan, Table 2-3, printed page 2-6 (PDF page 61)
+          </a>
+          , gives a full supply elevation of 2,041 m, a surface area of 2.8 km² and a capacity of 70
+          million cubic metres. The
+          <a
+            href="https://documents1.worldbank.org/curated/en/816271492308149211/pdf/INSP-Kenya-Report-03302017.pdf#page=108"
+            target="_blank"
+            rel="noopener"
+          >
+            2017 World Bank report, Table 2-7 (PDF page 108)
+          </a>
+          , lists the same full supply level.
+        </p>
+        <p>
+          The abbreviation AOD means above Ordnance Datum, the reference level used to report
+          elevation. I subtracted an assumed depth of 63 m to obtain a bed elevation of 1,978 m. The
+          north–south profile plots elevation against horizontal distance in metres.
+        </p>
+        <p>
+          The ratio
+          <em>r</em>
+          is the estimated water surface area divided by the full reservoir area of 2.8 km². I
+          assumed a V-shaped valley for the cross-section because no depth survey was available to
+          verify the shape of the bed.
+        </p>
+        <p>
+          Estimated water level (m) = 1,978 + 63 × √r
+          <br />
+          Estimated storage (million cubic metres) = 70 × r
+          <sup>1.5</sup>
+        </p>
+        <h3>How I mapped the catchment</h3>
+        <p>
+          I used an experimental terrain grid with 15 m spacing to trace the drainage divide. The
+          mapped catchment covers 71.79 km², including the reservoir. Nairobi Water reports 75 km².
+          The available records do not explain the difference. I used the mapped area for the
+          calculations.
+        </p>
+        <p>
+          To trace downhill flow paths, I used
+          <a
+            href="https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1"
+            target="_blank"
+            rel="noopener"
+          >
+            Google’s GEM-15 v1.1 terrain model
+          </a>
+          with the reservoir surface set to 2,041 m. The dotted line on the cross-section shows this
+          adjusted surface. Each mapped stream begins where the upstream drainage area reaches 0.5
+          km². Wider lines indicate larger drainage areas.
+        </p>
+        <p>
+          The green outline comes from the
+          <a
+            href="https://www.arcgis.com/home/item.html?id=1840df8b60aa4b7c8ee553e9c19dd205"
+            target="_blank"
+            rel="noopener"
+          >
+            Kenya Forest Service gazetted forest dataset, published through RCMRD
+          </a>
+          (features 124, 142 and 145). I calculated the forest share using the whole catchment,
+          including the reservoir. The boundary marks the legal extent of the reserve, where tree
+          cover can change over time.
+        </p>
+        <h3>What the flow estimates mean</h3>
+        <p>
+          I used
+          <a
+            href="https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE"
+            target="_blank"
+            rel="noopener"
+          >
+            TerraClimate runoff data
+          </a>
+          for 2010 to 2021. The model assumes that runoff reaches the reservoir within the same
+          month. It excludes rainfall directly on the reservoir and transfers through pipes or
+          tunnels. Each quarterly estimate is compared with the average for the same quarter over
+          those twelve years.
+        </p>
+        <p>
+          To estimate average inflow in cubic metres per second, I multiplied the quarterly runoff
+          depth in metres by the contributing land area (68.99 km² expressed in square metres), then
+          divided the volume by the number of seconds in the quarter.
+        </p>
+        <div id="flowDetails"></div>
+        <p>
+          The moving highlights indicate the likely direction of flow. The ripples are illustrative.
+          Neither animation represents measured speed or discharge. No release records were
+          available to calculate an outflow rate. Select a stream or inlet to see how much land
+          drains to it.
+        </p>
+        <h3>Calculations and results</h3>
+        <p>
+          The notebook
+          <strong>Ndakaini_Dam_Water_Security_2010_2036.ipynb</strong>
+          documents the calculations. Sections 2 and 6 cover storage and the valley profile.
+          Sections 3–4.1 explain how I processed satellite imagery and filled gaps. Sections 12–13
+          cover catchment boundaries and flow. Choose Export CSV in Analysis to download the 68
+          quarterly estimates in Ndakaini_quarterly.csv.
+        </p>
+        <h3>Map imagery and credits</h3>
+        <p>
+          I used the
+          <a href="https://esa-worldcover.org/en/data-access" target="_blank" rel="noopener">
+            ESA WorldCover 2021 satellite composite
+          </a>
+          for the wider area and a contrast-enhanced image from 28 January 2023 for the close-up.
+          The map contains modified Copernicus Sentinel data (2023). Google produced GEM-15 under
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+            CC BY 4.0
+          </a>
+          . I adapted it to show drainage and shaded terrain.
+        </p>
+      </details>
+    </main>
+    <aside id="dock" hidden>
+      <div class="dockbar">
+        <strong id="when"></strong>
+        <div id="transport"></div>
+        <select id="choosePlot" aria-label="Chart">
+          <option value="section">Profile</option>
+          <option value="trend">History</option>
+          <option value="flow">Inflow</option>
+        </select>
+        <button id="fold">Hide charts</button>
+      </div>
+      <div class="plots" data-view="section">
+        <div id="trendSlot"></div>
+        <div id="profileSlot"></div>
+        <article class="panel" id="flowSlot">
+          <div class="row">
+            <h2>Estimated inflow</h2>
+            <b id="flowValue"></b>
+          </div>
+          <svg class="chart" id="flowGraph" aria-label="Runoff-derived quarterly inflow"></svg>
+          <small>Based on runoff from 2010 to 2021</small>
+        </article>
+      </div>
+    </aside>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>

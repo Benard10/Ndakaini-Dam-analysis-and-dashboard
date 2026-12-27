@@ -83,7 +83,7 @@ Inputs,Vector,Inputs/Vector/Ndakaini Dam.dbf,DBF,207
 Inputs,Vector,Inputs/Vector/Ndakaini Dam.prj,PRJ,138
 Inputs,Vector,Inputs/Vector/Ndakaini Dam.shp,SHP,9164
 Inputs,Vector,Inputs/Vector/Ndakaini Dam.shx,SHX,108
-Outputs,Explorer,Outputs/Explorer/Ndakaini_Explorer.html,HTML,498263
+Outputs,Explorer,Outputs/Explorer/Ndakaini_Explorer.html,HTML,503739
 Outputs,Imagery,Outputs/Imagery/Forecast/monte_carlo_2027Q1.png,PNG,531705
 Outputs,Imagery,Outputs/Imagery/Forecast/monte_carlo_checks.png,PNG,127118
 Outputs,Imagery,Outputs/Imagery/Forecast/monte_carlo_comparison.png,PNG,459402

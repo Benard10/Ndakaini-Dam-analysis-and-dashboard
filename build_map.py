@@ -2,6 +2,7 @@
 os.environ['PROJ_DATA']=os.environ['PROJ_LIB']=pyproj.datadir.get_data_dir()
 import pandas as pd, geopandas as g
 from pathlib import Path
+import re
 from shapely.geometry import LineString
 root=Path(__file__).resolve().parent
 out=root/'Data/Outputs/Explorer'
@@ -26,6 +27,24 @@ df=pd.read_csv(root/'Data/Outputs/Tables/ndakaini_reservoir_interpolated.csv')
 profile=pd.read_csv(root/'Data/Outputs/Tables/ndakaini_cross_section_profile.csv')
 rows=[[f'{r.Year} Q{r.Quarter}',r.Area_km2_filled,r.Water_Level_m_filled,r.Volume_MCM_filled,r.Capacity_Pct_filled,bool(r.Interpolated),shore(r.Area_km2_filled)] for r in df.itertuples()]
 data=[rows,profile[['Distance_m','Reconstructed_Bed_m','DEM_m','In_channel']].values.tolist(),polygon(geom),path(line.coords),w,h,scene]
-html=(root/'map_template.html').read_text(encoding='utf8').replace('DATA_HERE',json.dumps(data,allow_nan=False)).replace('IMAGE_HERE',base64.b64encode((root/'Data/Inputs/Imagery/context.jpg').read_bytes()).decode())
-(out/'Ndakaini_Explorer.html').write_text(html,encoding='utf8')
+explorer = out / 'Ndakaini_Explorer.html'
+html = explorer.read_text(encoding='utf8')
+
+# Refresh only the embedded data and satellite image in the standalone explorer.
+declaration = 'const [D, P, outline, section, W, H, scene] = '
+if html.count(declaration) != 1:
+    raise ValueError('Expected one reservoir data declaration in the explorer.')
+start = html.index(declaration) + len(declaration)
+_, end = json.JSONDecoder().raw_decode(html, start)
+html = html[:start] + json.dumps(data, allow_nan=False) + html[end:]
+
+image = base64.b64encode((root / 'Data/Inputs/Imagery/context.jpg').read_bytes()).decode('ascii')
+html, count = re.subn(
+    r'(<image id="air" href="data:image/jpeg;base64,)[^"]+',
+    lambda match: match.group(1) + image,
+    html,
+)
+if count != 1:
+    raise ValueError('Expected one satellite image in the explorer.')
+explorer.write_text(html, encoding='utf8')
 print(len(rows),len(html))
