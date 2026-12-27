@@ -39,7 +39,11 @@
       </div>
     </header>
     <div id="story" tabindex="0" role="region" aria-label="Ndakaini Dam story"></div>
-    <p id="analysisLoading" role="status" hidden></p>
+    <div id="analysisLoading" role="status" hidden>
+      <span class="mapLoader" aria-hidden="true"></span>
+      <span class="loadingLabel">Loading the map and quarterly data</span>
+      <span id="analysisError" hidden>The analysis could not load. Return to Story and try again.</span>
+    </div>
     <main>
       <div class="row">
         <div class="brand">

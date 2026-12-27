@@ -1109,6 +1109,56 @@ body.fullMap .grid.expanded .mapcard {
   padding: 24px;
   text-align: center;
 }
+.loadingLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mapLoader {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #19232b 0 48%, transparent 50%);
+}
+.mapLoader::before,
+.mapLoader::after {
+  content: '';
+  grid-area: 1 / 1;
+}
+.mapLoader::before {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(#65e3f8, #26333a 32%, #26333a 55%, #65e3f8);
+  mask: radial-gradient(circle, transparent 64%, black 65%);
+  animation: mapSpin 1.15s linear infinite;
+}
+.mapLoader::after {
+  width: 14px;
+  height: 34px;
+  background: linear-gradient(var(--gold) 50%, #b5d8e2 50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: rotate(32deg);
+}
+#analysisLoading.failed .mapLoader,
+#analysisLoading.failed .loadingLabel {
+  display: none;
+}
+@keyframes mapSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapLoader::before {
+    animation: none;
+  }
+}
 #story {
   flex: 1;
   min-height: 0;
@@ -2595,7 +2645,11 @@ header .brand svg {
       </div>
     </header>
     <div id="story" tabindex="0" role="region" aria-label="Ndakaini Dam story"></div>
-    <p id="analysisLoading" role="status" hidden></p>
+    <div id="analysisLoading" role="status" hidden>
+      <span class="mapLoader" aria-hidden="true"></span>
+      <span class="loadingLabel">Loading the map and quarterly data</span>
+      <span id="analysisError" hidden>The analysis could not load. Return to Story and try again.</span>
+    </div>
     <main>
       <div class="row">
         <div class="brand">
@@ -29340,6 +29394,7 @@ ${n2.shaderPreludeCode.vertexSource}`, define: n2.shaderDefine }, defaultProject
       init_story();
       var trendSVG = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="185" viewBox="0 0 600 185" font-family="Segoe UI, sans-serif" font-size="12" fill="#d6dce4"><rect width="600" height="185" fill="#18181c"/>' + historyMarkup(0, 600, 185, data_default.rows.length - 1, data_default.rows) + "</svg>";
       var loading = document.getElementById("analysisLoading");
+      var loadError = document.getElementById("analysisError");
       var analysis;
       setupStory(
         storyProfile(),
@@ -29354,11 +29409,13 @@ ${n2.shaderPreludeCode.vertexSource}`, define: n2.shaderDefine }, defaultProject
           if (!analysis) {
             document.body.classList.add("loadingAnalysis");
             loading.hidden = false;
-            loading.textContent = "Loading the map and quarterly data...";
+            loadError.hidden = true;
+            loading.classList.remove("failed");
             try {
               analysis = await Promise.resolve().then(() => (init_app(), app_exports));
             } catch {
-              loading.textContent = "The analysis could not load. Return to Story and try again.";
+              loading.classList.add("failed");
+              loadError.hidden = false;
               return;
             }
             if (document.body.classList.contains("reading")) return;

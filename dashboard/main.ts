@@ -8,6 +8,7 @@ const trendSVG =
   '</svg>';
 
 const loading = document.getElementById('analysisLoading')!;
+const loadError = document.getElementById('analysisError')!;
 let analysis: typeof import('./app') | undefined;
 
 setupStory(
@@ -23,11 +24,13 @@ setupStory(
     if (!analysis) {
       document.body.classList.add('loadingAnalysis');
       loading.hidden = false;
-      loading.textContent = 'Loading the map and quarterly data...';
+      loadError.hidden = true;
+      loading.classList.remove('failed');
       try {
         analysis = await import('./app');
       } catch {
-        loading.textContent = 'The analysis could not load. Return to Story and try again.';
+        loading.classList.add('failed');
+        loadError.hidden = false;
         return;
       }
       if (document.body.classList.contains('reading')) return;
