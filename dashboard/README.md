@@ -4,7 +4,7 @@ I used satellite imagery to estimate how much water Ndakaini Dam held each quart
 
 [Analysis notebook](../Ndakaini_Dam_Water_Security_2010_2036.ipynb) · [Dashboard HTML](Ndakaini_Dashboard.html) · [Data catalogue](../Data/README.md) · [Notebook figures](#notebook-figures-and-maps) · [Rebuild the project](#rebuild)
 
-**To explore the dashboard**, open the GitHub Pages site once it has been published, or download the [standalone HTML](Ndakaini_Dashboard.html) and open it in Edge or Chrome. The file includes the imagery, maps and results. Roads and place names from OpenFreeMap require an internet connection.
+**To explore the dashboard**, open the [live site](https://benard10.github.io/Ndakaini-Dam-analysis-and-dashboard/) or download the [standalone HTML](Ndakaini_Offline.html) and open it in Edge or Chrome. The offline file includes the imagery, maps and results. Roads and place names from OpenFreeMap require an internet connection.
 
 ## What I found
 
@@ -146,7 +146,7 @@ Runoff anomaly = 100 × (quarter runoff / mean runoff for the same calendar quar
 
 ## Rebuild
 
-**Build the app from the saved results.** Use Node 24 and run these commands from the project root. The build reads the dashboard JSON files and writes `dashboard/Ndakaini_Dashboard.html`. It works without rerunning the simulation.
+**Build the app from the saved results.** Use Node 24 and run these commands from the project root. The build reads the dashboard JSON files and creates the hosted page, its JavaScript modules and the standalone offline copy. It works without rerunning the simulation.
 
 ```sh
 cd dashboard
@@ -166,13 +166,13 @@ Edit the [project README](../README.md) as the shared guide. The build refreshes
 
 ### Publishing on GitHub
 
-The [Pages workflow](../.github/workflows/pages.yml) publishes the committed `dashboard/Ndakaini_Dashboard.html` at the site root and at `dashboard/Ndakaini_Dashboard.html`. The deployed site contains only the standalone dashboard. The notebook, source and data remain available in the repository.
+The [Pages workflow](../.github/workflows/pages.yml) publishes the root `index.html`, `dashboard/Ndakaini_Dashboard.html`, the Story images and the modules in `dashboard/web/`. The first chapter loads on arrival. Selecting **Analysis** downloads the map and quarterly data. The [offline copy](Ndakaini_Offline.html) is available separately in the repository.
 
 1. Create an empty GitHub repository and push the project to the `main` branch.
 2. In the repository, open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 3. Open **Actions → Publish Ndakaini dashboard**. If the initial push happened before Pages was enabled, select **Run workflow** on `main`. Open the published URL from the deployment summary.
 
-For an ordinary project repository, the address is `https://OWNER.github.io/REPOSITORY/`. After changing the app or data, run `npm run build` inside `dashboard` and commit the updated HTML alongside the source. Each push to `main` publishes the committed version.
+For an ordinary project repository, the address is `https://OWNER.github.io/REPOSITORY/`. After changing the app or data, run `npm run build` inside `dashboard` and commit the updated HTML and `dashboard/web/` files alongside the source. Each push to `main` publishes the committed version.
 
 The [ignore rules](../.gitignore) exclude dependencies, temporary files, test screenshots, optional image-capture intermediates and old map exports. The two local ZIP archives exceed GitHub’s 100 MiB limit for ordinary Git files. They can be shared as release assets. [GitHub’s guide to large files](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
 

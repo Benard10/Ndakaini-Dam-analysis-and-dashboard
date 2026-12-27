@@ -1087,9 +1087,16 @@ body.fullMap .grid.expanded .mapcard {
   background: var(--gold);
   color: #161615;
 }
+.loadingAnalysis main,
+.loadingAnalysis header .tools,
 .reading main,
 .reading header .tools {
   display: none;
+}
+#analysisLoading {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
 }
 #story {
   flex: 1;

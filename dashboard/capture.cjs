@@ -30,7 +30,7 @@ window.captureScene=(name)=>{
  }
 }
 `
-const js=es.buildSync({stdin:{contents:fs.readFileSync('app.ts','utf8')+extra,loader:'ts',resolveDir:process.cwd()},bundle:true,write:false,minify:true,target:'es2022'}).outputFiles[0].text
+const js=es.buildSync({stdin:{contents:"import './main';\n"+fs.readFileSync('app.ts','utf8')+extra,loader:'ts',resolveDir:process.cwd()},bundle:true,write:false,minify:true,target:'es2022'}).outputFiles[0].text
 const html=fs.readFileSync('index.html','utf8').replace('/*THEME*/',()=>fs.readFileSync('theme.css','utf8')).replace('/*LIB*/',()=>fs.readFileSync('node_modules/maplibre-gl/dist/maplibre-gl.css','utf8')).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script'))
 await p.route('https://capture.invalid/',r=>r.fulfill({contentType:'text/html',body:html}))
 await p.route('https://tiles.openfreemap.org/**',r=>r.abort())

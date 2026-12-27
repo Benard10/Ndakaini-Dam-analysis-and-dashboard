@@ -411,7 +411,7 @@ function findingsChart(i: number) {
 export function setupStory(
   profileImage: string,
   trendImage: string,
-  change: (on: boolean) => void,
+  change: (on: boolean, explore: boolean) => void,
 ) {
   const el = (id: string) => document.getElementById(id)!;
   const root = el('story');
@@ -420,15 +420,15 @@ export function setupStory(
   <div><strong>Right · Q2 2024</strong><span>Largest area · 2.45 km²</span></div>
  </div>
  <div class="swipeFrame"><div class="swipeMap historicalSwipe">
-   <img src="story-low.jpg" alt="Q4 2017 low water" draggable="false">
-   <img class="second" src="story-high.jpg" alt="Q2 2024 high water" draggable="false">
+   <img loading="lazy" src="story-low.jpg" alt="Q4 2017 low water" draggable="false">
+   <img class="second" loading="lazy" src="story-high.jpg" alt="Q2 2024 high water" draggable="false">
    <div class="swipeDivider" aria-hidden="true"><span></span></div>
    <input id="split" type="range" aria-label="Compare historical water extents" aria-describedby="extentLabels" value="50">
  </div></div>`;
   root.innerHTML = `<div id="narrative"><div id="stage"><div><div class="partNav" role="group" aria-label="Story parts">${parts.map((part, j) => `<button data-part="${j}"><span>Part ${j + 1} · ${part.period}</span><strong>${part.name}</strong></button>`).join('')}</div><div class="chapterBar"><b id="chapterName"></b><div><button id="earlier" aria-label="Previous chapter">←</button> <button id="later" aria-label="Next chapter">→</button></div></div></div>
  <div id="scene">${scenes.map((s, i) => {
    const visual = i === 3 ? historicalSwipe : i >= 7 ? findingsChart(i) :
-     `<div class="photo"><img src="${s[2] || (i === 6 ? trendImage : profileImage)}" alt="${s[3]}"></div>`;
+     `<div class="photo"><img loading="${i === 0 ? 'eager' : 'lazy'}" src="${s[2] || (i === 6 ? trendImage : profileImage)}" alt="${s[3]}"></div>`;
    return `<figure hidden>${visual}<figcaption><span>${s[3]}</span></figcaption></figure>`;
  }).join('')}</div>
  <div id="steps">${scenes.map((s, i) => `<button title="${s[0]}" aria-label="${s[0]}" data-step="${i}"></button>`).join('')}</div></div>
@@ -591,12 +591,12 @@ export function setupStory(
   el('begin').onclick = el('later').onclick = () => go(current + 1);
   root.onscroll = sync;
   window.addEventListener('resize', sync);
-  function mode(on: boolean) {
+  function mode(on: boolean, explore = false) {
     document.body.classList.toggle('reading', on);
     root.hidden = !on;
     el('storyMode').setAttribute('aria-pressed', String(on));
     el('analysisMode').setAttribute('aria-pressed', String(!on));
-    change(on);
+    change(on, explore);
     if (on) {
       root.focus({ preventScroll: true });
       sync();
@@ -605,5 +605,6 @@ export function setupStory(
   root.scrollTop = 0;
   sync();
   el('storyMode').onclick = () => mode(true);
-  el('analysisMode').onclick = el('explore').onclick = () => mode(false);
+  el('analysisMode').onclick = () => mode(false);
+  el('explore').onclick = () => mode(false, true);
 }

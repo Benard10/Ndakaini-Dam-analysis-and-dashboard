@@ -1,2 +1,2 @@
 // Use the dashboard implementation from either build entry point.
-import './dashboard/app';
+import './dashboard/main';
