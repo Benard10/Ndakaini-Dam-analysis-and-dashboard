@@ -643,11 +643,14 @@ function transition(from: number, duration: number) {
   }
   const start = performance.now();
   let last = -Infinity;
-  const water = $('profile').querySelector('rect[clip-path]');
-  const marker = $('waterReading')?.previousElementSibling;
+  // On mobile the map can be visible before the profile has been drawn.
+  const profileChart = $('profile');
+  const water = profileChart.querySelector('rect[clip-path]');
+  const reading = profileChart.querySelector('#waterReading');
+  const marker = reading?.previousElementSibling;
   const lead = marker?.previousElementSibling;
   const mid = marker?.getAttribute('cx'),
-    cx = $('waterReading')?.querySelector('text')?.getAttribute('x');
+    cx = reading?.querySelector('text')?.getAttribute('x');
   function step(now: number) {
     const t = Math.max(0, (now - start) / duration);
     if (t >= 1) {
@@ -669,11 +672,13 @@ function transition(from: number, duration: number) {
       }
       if (lo && area - shores[lo - 1][0] < shores[lo][0] - area) lo--;
       surface(shores[lo][1]);
-      const h = $('profile').clientHeight;
-      const y = String(h - 21 - ((a.level + (b.level - a.level) * f - 1970) * (h - 44)) / 120);
-      water?.setAttribute('y', y);
-      marker?.setAttribute('cy', y);
-      if (cx && mid) lead?.setAttribute('d', 'M' + cx + ' 17L' + mid + ' ' + y);
+      if (water && marker && profileChart.clientHeight) {
+        const h = profileChart.clientHeight;
+        const y = String(h - 21 - ((a.level + (b.level - a.level) * f - 1970) * (h - 44)) / 120);
+        water.setAttribute('y', y);
+        marker.setAttribute('cy', y);
+        if (cx && mid) lead?.setAttribute('d', 'M' + cx + ' 17L' + mid + ' ' + y);
+      }
     }
     tween = requestAnimationFrame(step);
   }
