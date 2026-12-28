@@ -141,7 +141,7 @@ The map finds an inward buffer distance d by bisection over 0–700 m so area(bu
 
 ## 4. Terrain, drainage and streams | Sections 11–12
 
-[Google GEM-15 v1.1](https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1) · **This dataset is produced by Google** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The modified terrain, drainage and relief derive from the bare-earth dtm asset. The [static STAC catalog](https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/stac/catalog.json) leads to m10_p30 and item w36sm1. The raw window is Data/Inputs/Imagery/gem15_dtm.tif. Valid fraction = finite DTM cells / total cells.
+[Google GEM-15 v1.1](https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1_1) · **This dataset is produced by Google** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The modified terrain, drainage and relief derive from the bare-earth dtm asset. The [static STAC catalog](https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/stac/catalog.json) leads to m10_p30 and item w36sm1. Section 5.1 keeps the original elevation window in `Data/Inputs/Imagery/gem15_dtm.tif` separately from the conditioned routing surface. Elevations are in metres relative to EGM2008. The 15 m grid spacing does not establish the accuracy of the catchment boundary. Valid fraction = finite DTM cells / total cells.
 
 1. Rasterize the reservoir on the 15 m grid. Assign water cells 2,041 m and interpolate remaining voids within 100 cells. Save this conditioned surface as Data/Outputs/Notebook/Layers/Raster/terrain.tif. Priority flooding starts at open edges. For newly reached cell j from parent i, filled elevation Fⱼ = max(zⱼ, Fᵢ).
 2. Select the neighbour with greatest positive descent (Fᵢ − Fⱼ) / distance. Distance is 15 m for cardinal neighbours and 15√2 m diagonally. The code divides by 1 or √2 because the common factor 15 cancels. Flats retain flood parents. A land cell contributes when its route first reaches the reservoir.
@@ -193,7 +193,13 @@ If the dashboard shows old results, check that the address starts with `http://`
 3. Choose **Restart Kernel and Run All**. Sections 1–15 process the historical record. Sections 16–22 simulate and validate the outlook. Section 23 verifies the dashboard exports.
 4. Confirm that the last cell lists nine JSON files, then reload the local dashboard.
 
-The supplied observations support an offline analysis. See the notebook setup and [processing notes](processing_notes.md) for optional download packages. Keep all four dam shapefile components, the Aberdare boundary and the scene selection table together with the other inputs.
+The supplied observations support an offline analysis. See the [notebook setup](Ndakaini_Dam_Water_Security_2010_2036.ipynb) for optional download packages. Keep all four dam shapefile components, the Aberdare boundary and the scene selection table together with the other inputs.
+
+### Reuse satellite inputs and recover from interrupted downloads
+
+Section 2 checks each quarter for a local water-index raster, then for saved water areas at the original threshold, then for a matching quarterly summary. Only missing observations require a download from the [Planetary Computer catalogue](https://planetarycomputer.microsoft.com/api/stac/v1). The notebook stores new composites under `Data/Inputs/Imagery/mndwi`.
+
+If a read fails, close any open output CSVs and rerun Section 2. Check the `Status` column before interpreting the results. After changing the pixel masks or reflectance calibration, change `IMAGE_VERSION` in Section 2.1 so earlier composites are kept separate.
 
 ### Build the dashboard separately
 
