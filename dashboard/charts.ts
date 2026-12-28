@@ -1,5 +1,5 @@
-import data from '../Data/Outputs/Layers/Dashboard/data.json';
-import type outlook from '../Data/Outputs/Layers/Dashboard/outlook.json';
+import data from '../Data/Outputs/Dashboard/data.json';
+import type outlook from '../Data/Outputs/Dashboard/outlook.json';
 
 type RecordReading = Omit<(typeof data.rows)[number], 'water'>;
 const P = data.profile as [number, number, number, boolean][];

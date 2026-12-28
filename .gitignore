@@ -44,12 +44,12 @@ coverage/
 /_site/
 
 # Optional capture intermediates and unused legacy map layers
-/Data/Inputs/Imagery/catchment-rgb.png
-/Data/Inputs/Imagery/catchment-display.png
-/Data/Outputs/Layers/Dashboard/aerial.json
-/Data/Outputs/Layers/Dashboard/terrain.json
+/dashboard/capture-assets/
+/Data/Outputs/Dashboard/aerial.json
+/Data/Outputs/Dashboard/terrain.json
 
 # Screenshots created by the dashboard tests
+/screenshot/
 /dashboard/check[0-9]*.jpg
 /dashboard/future[0-9]*.jpg
 /dashboard/profile-[0-9]*.png

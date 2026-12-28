@@ -11,5 +11,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["app.ts", "../app.ts"]
+  "include": ["main.ts", "app.ts"]
 }

@@ -26,6 +26,8 @@ jobs:
           cp dashboard/Ndakaini_Dashboard.html _site/dashboard/Ndakaini_Dashboard.html
           cp dashboard/story-*.jpg _site/dashboard/
           cp -r dashboard/web _site/dashboard/
+          mkdir -p _site/Data/Outputs/Dashboard
+          cp Data/Outputs/Dashboard/{data,shorelines,hydro,forest,evidence,forecast,outlook,clear,region}.json _site/Data/Outputs/Dashboard/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

@@ -1,15 +1,15 @@
-import outlook from '../Data/Outputs/Layers/Dashboard/outlook.json';
-import forecast from '../Data/Outputs/Layers/Dashboard/forecast.json';
+import outlook from '../Data/Outputs/Dashboard/outlook.json';
+import forecast from '../Data/Outputs/Dashboard/forecast.json';
 import { historyMarkup, keys, label, path, profileMarkup } from './charts';
-import buffers from '../Data/Outputs/Layers/Dashboard/shorelines.json';
+import buffers from '../Data/Outputs/Dashboard/shorelines.json';
 import { reservoirWaves } from './waves';
 import { animateStreams } from './currents';
-import forest from '../Data/Outputs/Layers/Dashboard/forest.json';
+import forest from '../Data/Outputs/Dashboard/forest.json';
 import ml from 'maplibre-gl';
-import data from '../Data/Outputs/Layers/Dashboard/data.json';
-import wide from '../Data/Outputs/Layers/Dashboard/clear.json';
-import region from '../Data/Outputs/Layers/Dashboard/region.json';
-import hydro from '../Data/Outputs/Layers/Dashboard/hydro.json';
+import data from '../Data/Outputs/Dashboard/data.json';
+import wide from '../Data/Outputs/Dashboard/clear.json';
+import region from '../Data/Outputs/Dashboard/region.json';
+import hydro from '../Data/Outputs/Dashboard/hydro.json';
 
 type InputId =
   | 'outlookToggle'

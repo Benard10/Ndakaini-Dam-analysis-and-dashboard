@@ -8,8 +8,8 @@ const options = {
 };
 
 // Story needs the latest catchment readings without downloading the full terrain layer.
-const hydro = require('../Data/Outputs/Layers/Dashboard/hydro.json');
-const forest = require('../Data/Outputs/Layers/Dashboard/forest.json');
+const hydro = require('../Data/Outputs/Dashboard/hydro.json');
+const forest = require('../Data/Outputs/Dashboard/forest.json');
 const overlap = forest.features[0].properties;
 const forestShare =
   'Forest reserve within the catchment · ' +
@@ -53,15 +53,36 @@ const js = es.buildSync({ ...options, write: false }).outputFiles[0].text;
 const offline = template
   .replace('/*APP*/', () => js.replace(/<\/script/gi, '<\\/script'))
   .replace(
-    /story-(dam|forest|basin|history|profile|low|high)\.jpg/g,
+    /story-(dam|forest|basin|low|high)\.jpg/g,
     (file) => 'data:image/jpeg;base64,' + fs.readFileSync(file).toString('base64'),
   );
 
-fs.writeFileSync('Ndakaini_Offline.html', offline);
+if (!process.argv.includes('--hosted-only')) fs.writeFileSync('Ndakaini_Offline.html', offline);
 
 // The hosted story loads the map module only when a reader opens Analysis.
-es.buildSync({
+// Resolve each hosted layer from the notebook outputs on page load.
+// The standalone build above still embeds the same JSON for offline use.
+const liveLayers = {
+  name: 'dashboard-layers',
+  setup(build) {
+    build.onLoad({ filter: /[\\/]Outputs[\\/]Dashboard[\\/][^\\/]+\.json$/ }, ({ path }) => {
+      const file = require('node:path').basename(path);
+      return {
+        loader: 'js',
+        contents: `
+          const url = new URL('../../Data/Outputs/Dashboard/${file}', import.meta.url);
+          const response = await fetch(url, { cache: 'no-cache' });
+          if (!response.ok) throw new Error('Cannot load ${file}: ' + response.status);
+          export default await response.json();
+        `,
+      };
+    });
+  },
+};
+async function buildHosted() {
+await es.build({
   ...options,
+  plugins: [liveLayers],
   outdir: 'web',
   format: 'esm',
   splitting: true,
@@ -81,7 +102,13 @@ const hosted = template
     `if (location.protocol === 'file:') {
         location.replace('Ndakaini_Offline.html');
       } else {
-        import('./web/main.js');
+        import('./web/main.js').catch(error => {
+          console.error(error);
+          const message = document.createElement('p');
+          message.setAttribute('role', 'alert');
+          message.textContent = 'Could not load the dashboard data. Check Data/Outputs/Dashboard and reload.';
+          document.body.replaceChildren(message);
+        });
       }`,
   );
 fs.writeFileSync('Ndakaini_Dashboard.html', hosted);
@@ -89,4 +116,9 @@ fs.writeFileSync(
   '../index.html',
   hosted.replace('<head>', '<head>\n    <base href="./dashboard/" />'),
 );
+}
+buildHosted().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
 require('./sync-readme.cjs');

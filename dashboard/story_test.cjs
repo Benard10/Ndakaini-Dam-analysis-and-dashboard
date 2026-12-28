@@ -1,4 +1,4 @@
-﻿const outlook=require('../Data/Outputs/Layers/Dashboard/outlook.json'), forecast=require('../Data/Outputs/Layers/Dashboard/forecast.json')
+﻿const outlook=require('../Data/Outputs/Dashboard/outlook.json'), forecast=require('../Data/Outputs/Dashboard/forecast.json')
 const endShare=name=>outlook.find(r=>r.year===2036&&r.q===4&&r.scenario===name).capacity.toFixed(1)
 const {chromium}=require('@playwright/test'),assert=require('node:assert/strict')
 ;(async()=>{

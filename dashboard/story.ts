@@ -1,6 +1,6 @@
-import forecast from '../Data/Outputs/Layers/Dashboard/forecast.json';
-import evidence from '../Data/Outputs/Layers/Dashboard/evidence.json';
-import data from '../Data/Outputs/Layers/Dashboard/data.json';
+import forecast from '../Data/Outputs/Dashboard/forecast.json';
+import evidence from '../Data/Outputs/Dashboard/evidence.json';
+import data from '../Data/Outputs/Dashboard/data.json';
 const run = forecast.example.quarters;
 const low = run.reduce((a, b) => a.capacity_pct < b.capacity_pct ? a : b);
 const end = run[run.length - 1];

@@ -34,7 +34,7 @@ const js=es.buildSync({stdin:{contents:"import './main';\n"+fs.readFileSync('app
 const html=fs.readFileSync('index.html','utf8').replace('/*THEME*/',()=>fs.readFileSync('theme.css','utf8')).replace('/*LIB*/',()=>fs.readFileSync('node_modules/maplibre-gl/dist/maplibre-gl.css','utf8')).replace('/*APP*/',()=>js.replace(/<\/script/gi,'<\\/script'))
 await p.route('https://capture.invalid/',r=>r.fulfill({contentType:'text/html',body:html}))
 await p.route('https://tiles.openfreemap.org/**',r=>r.abort())
-await p.route('https://capture.invalid/local.png',r=>r.fulfill({contentType:'image/png',path:'../Data/Inputs/Imagery/catchment-display.png'}))
+await p.route('https://capture.invalid/local.png',r=>r.fulfill({contentType:'image/png',path:'capture-assets/catchment-display.png'}))
 await p.goto('https://capture.invalid/')
 await p.click('#analysisMode')
 await p.addStyleTag({content:'#layersTab,.mapkey,.maplibregl-control-container,.ofmCredit{visibility:hidden!important}'})

@@ -3314,7 +3314,13 @@ header .brand svg {
       if (location.protocol === 'file:') {
         location.replace('Ndakaini_Offline.html');
       } else {
-        import('./web/main.js');
+        import('./web/main.js').catch(error => {
+          console.error(error);
+          const message = document.createElement('p');
+          message.setAttribute('role', 'alert');
+          message.textContent = 'Could not load the dashboard data. Check Data/Outputs/Dashboard and reload.';
+          document.body.replaceChildren(message);
+        });
       }
     </script>
   </body>
