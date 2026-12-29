@@ -113,7 +113,7 @@ The hosted page reads the first five files when Story opens. Analysis loads the 
 The [notebook](../Ndakaini_Dam_Water_Security_2010_2036.ipynb) estimates quarterly storage from satellite images. It uses changes in storage to simulate the next decade. A separate analysis examines rainfall, runoff and forest loss for possible explanations of past changes.
 
 <div align="center" style="width:100%;text-align:center">
-  <img src="../notebook-workflow.svg" width="100%" style="display:block;width:100%;height:auto;max-height:550px;object-fit:contain;object-position:center" alt="Notebook workflow showing input reuse, water mask checks, storage estimation, catchment analysis and simulations">
+  <img src="../notebook-workflow.svg" width="800" style="max-width:100%;height:auto" alt="Notebook workflow showing input reuse, water mask checks, storage estimation, catchment analysis and simulations">
 </div>
 
 ### How the notebook prepares and analyses the data
