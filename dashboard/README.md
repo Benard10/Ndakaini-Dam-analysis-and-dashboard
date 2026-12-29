@@ -110,10 +110,10 @@ The hosted page reads the first five files when Story opens. Analysis loads the 
 
 ## Notebook data processing and analysis
 
-The [notebook](../Ndakaini_Dam_Water_Security_2010_2036.ipynb) estimates quarterly storage from satellite images. It uses changes in storage to simulate the next decade. A separate analysis examines rainfall, runoff and forest loss for possible explanations of past changes.
+The [notebook](../Ndakaini_Dam_Water_Security_2010_2036.ipynb) reconstructs 68 quarters of storage from satellite imagery. The Monte Carlo simulations use the 67 changes between those estimates. A separate catchment analysis compares rainfall, runoff and forest loss with storage changes. Those comparisons do not drive the forecasts.
 
 <div align="center" style="width:100%;text-align:center">
-  <img src="../notebook-workflow.svg" width="800" style="max-width:100%;height:auto" alt="Notebook workflow showing input reuse, water mask checks, storage estimation, catchment analysis and simulations">
+  <img src="../notebook-workflow.svg" width="800" style="max-width:100%;height:auto" alt="Four phases from satellite and catchment data through storage reconstruction, Monte Carlo forecasting and low-storage risk assessment to nine dashboard JSON files">
 </div>
 
 ### How the notebook prepares and analyses the data
