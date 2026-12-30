@@ -1,5 +1,9 @@
 # Ndakaini data catalogue
 
+[Illustrated processing guide](../docs/README.md) · [Rebuild the figures](../docs/README.md#rebuild-the-six-processing-figures)
+
+Start with the [two local 2026 water-index rasters](Inputs/Imagery/mndwi/8c669d48b17d/), [saved satellite measurements](Inputs/Tables/satellite_areas_8c669d48b17d.csv) and [quarterly classification table](Outputs/Notebook/Tables/ndakaini_reservoir_timeseries_2010_2026.csv). The `Source` column identifies which input supplied each quarter. The [change map](../docs/figures/water-change.png) compares only pixels valid in both local rasters.
+
 [Notebook outputs](Outputs/Notebook/) contain the analysis files. [Dashboard outputs](Outputs/Dashboard/) contain only the nine JSON files used by the app.
 
 Run the notebook from the project root. Keep the four Ndakaini Dam shapefile components together. The [inventory](inventory.csv) lists relative paths, types and byte sizes. The inventory covers active inputs and outputs. The CSV tables open in Excel.
@@ -14,6 +18,24 @@ Run the notebook from the project root. Keep the four Ndakaini Dam shapefile com
 | [Dashboard layers](Outputs/Dashboard/) | Map data, local imagery and simulated shorelines read by the hosted dashboard |
 | [Output imagery](Outputs/Notebook/Imagery/) | Notebook charts, validation figures and forecast maps |
 | [Output tables](Outputs/Notebook/Tables/) | Water levels, storage, profile, flows, rainfall, tree-cover comparisons and sensitivity checks |
+
+## Trace a stream from source to display
+
+The input DTM and the finished stream lines serve different purposes. Use these files in order to investigate a missing branch or a misplaced crossing.
+
+| Stage | Files | What to inspect |
+| --- | --- | --- |
+| 5.1 · Source | [GEM-15](Inputs/Imagery/gem15_dtm.tif) and [dam boundary](Inputs/Vector/) | Confirm the 15 m grid and project the polygon to EPSG:32737. |
+| 5.2 · Surface | [terrain.tif](Outputs/Notebook/Layers/Raster/terrain.tif) | The lake is set to 2,041 m and missing values are interpolated. The depression-filled surface exists only during routing. |
+| 5.2 · Direction | [routing.npz](Outputs/Notebook/Layers/Raster/routing.npz) | `parent` stores the downstream cell index. `lake` flags reservoir cells. |
+| 5.2 · Drainage | [catchment mask](Outputs/Notebook/Layers/Raster/catchment_mask.tif) and [accumulation](Outputs/Notebook/Layers/Raster/accumulation_km2.tif) | Intersect basin land with cells draining at least 0.5 km². |
+| 5.4 · Geometry | [basin](Outputs/Notebook/Layers/Vector/catchment.geojson), [streams](Outputs/Notebook/Layers/Vector/streams.geojson), [crossings](Outputs/Notebook/Layers/Vector/crossings.geojson) and [downstream route](Outputs/Notebook/Layers/Vector/downstream.geojson) | Expect 53 reaches, five inlets and one candidate outlet. GeoJSON is in longitude and latitude. |
+| 5.3–5.4 · Inflow | [climate grid](Inputs/Tables/climate_grid.csv) → [monthly inflow](Outputs/Notebook/Tables/monthly_inflow.csv) → [quarterly flows](Outputs/Notebook/Tables/quarterly_flows.csv) | Weight runoff by land overlap. Do not replace missing measurements with zeros. |
+| 5.4 · Display | [hydro.json](Outputs/Dashboard/hydro.json) | Compare `streams`, `points`, `down` and `flow` with their source files before rebuilding the offline dashboard. |
+
+The [hydrology guide](../hydrology/README.md) explains the thresholds, geometry checks and land-area calculation.
+
+## Other outputs
 
 The notebook starts from the input folder and creates the outputs. Section 23 validates data.json, shorelines.json, hydro.json, forest.json, clear.json, region.json, forecast.json, outlook.json and evidence.json. The hosted dashboard reads these files on page load. Local backups are outside the workflow.
 

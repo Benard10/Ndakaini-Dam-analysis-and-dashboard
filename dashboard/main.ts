@@ -59,3 +59,61 @@ setupStory(
     analysis.setAnalysisVisible(true, explore);
   },
 );
+
+// Keep the tooltip outside the chart and sticky story panels to avoid clipping.
+const hint = document.createElement('div');
+hint.className = 'controlHint';
+hint.hidden = true;
+hint.setAttribute('aria-hidden', 'true');
+document.body.append(hint);
+const timeline = document.querySelector<HTMLInputElement>('#range')!;
+const hintTargets = document.querySelectorAll<HTMLElement>(
+  '#steps button, #earlier, #later, #prev, #next, #range',
+);
+function hideHint() {
+  hint.hidden = true;
+}
+function showHint(control: HTMLElement) {
+  const step = control.dataset.step;
+  const name = control.getAttribute('aria-valuetext') || control.getAttribute('aria-label');
+  if (!name || control.matches(':disabled')) return hideHint();
+  hint.textContent = step === undefined ? name : (Number(step) + 1) + ' · ' + name;
+  hint.hidden = false;
+  const rect = control.getBoundingClientRect();
+  const fraction = control === timeline ? timeline.valueAsNumber / Number(timeline.max) : 0.5;
+  const x = rect.left + rect.width * fraction - hint.offsetWidth / 2;
+  hint.style.left = Math.max(6, Math.min(innerWidth - hint.offsetWidth - 6, x)) + 'px';
+  hint.style.top = (rect.top > hint.offsetHeight + 8
+    ? rect.top - hint.offsetHeight - 6 : rect.bottom + 6) + 'px';
+}
+hintTargets.forEach(control => {
+  control.onpointerenter = e => { if (e.pointerType !== 'touch') showHint(control); };
+  control.onpointerleave = hideHint;
+  control.onfocus = () => { if (control.matches(':focus-visible')) showHint(control); };
+  control.onblur = hideHint;
+  if (control !== timeline) control.addEventListener('click', hideHint);
+});
+timeline.addEventListener('input', () => showHint(timeline));
+timeline.addEventListener('change', () => { if (!timeline.matches(':focus-visible')) hideHint(); });
+window.addEventListener('resize', hideHint);
+document.addEventListener('scroll', hideHint, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideHint(); });
+new MutationObserver(() => {
+  if (!hint.hidden && timeline.matches(':hover, :focus-visible')) showHint(timeline);
+}).observe(timeline, { attributes: true, attributeFilter: ['aria-valuetext'] });
+
+document.querySelectorAll('.layerOptions input').forEach(input => input.setAttribute('role', 'switch'));
+for (const group of document.querySelectorAll('#modes, #tabs, .partNav, #steps')) {
+  const buttons = Array.from(group.querySelectorAll('button'));
+  group.addEventListener('keydown', event => {
+    if (!(event instanceof KeyboardEvent) || event.altKey || event.ctrlKey || event.metaKey) return;
+    const index = buttons.indexOf(event.target as HTMLButtonElement);
+    if (index < 0) return;
+    const last = buttons.length - 1;
+    const next = { ArrowLeft: Math.max(0, index - 1), ArrowRight: Math.min(last, index + 1),
+      Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    buttons[next].focus({ preventScroll: true });
+  });
+}

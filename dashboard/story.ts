@@ -73,7 +73,7 @@ const scenes = [
     'story-basin.jpg',
     'Rain falling inside the yellow line can flow towards Ndakaini.',
     `The hills around Ndakaini guide rainwater into streams that feed the dam. This area is called the catchment.`,
-    `The Aberdare Forest Reserve covers <b>44.78 km?</b> of the 71.79 km? that drain towards Ndakaini. That?s nearly two thirds of the area.`,
+    `The Aberdare Forest Reserve covers <b>44.78 km²</b> of Ndakaini’s 71.79 km² catchment. That’s 62.4% of the area.`,
   ],
   [
     'Water extent',
@@ -425,13 +425,13 @@ export function setupStory(
    <div class="swipeDivider" aria-hidden="true"><span></span></div>
    <input id="split" type="range" aria-label="Compare historical water extents" aria-describedby="extentLabels" value="50">
  </div></div>`;
-  root.innerHTML = `<div id="narrative"><div id="stage"><div><div class="partNav" role="group" aria-label="Story parts">${parts.map((part, j) => `<button data-part="${j}"><span>Part ${j + 1} · ${part.period}</span><strong>${part.name}</strong></button>`).join('')}</div><div class="chapterBar"><b id="chapterName"></b><div><button id="earlier" aria-label="Previous chapter">←</button> <button id="later" aria-label="Next chapter">→</button></div></div></div>
+  root.innerHTML = `<div id="narrative"><div id="stage"><div><div class="partNav" role="group" aria-label="Story parts">${parts.map((part, j) => `<button data-part="${j}"><span>Part ${j + 1} · ${part.period}</span><strong>${part.name}</strong></button>`).join('')}</div><div class="chapterBar"><b id="chapterName"></b><div><button id="earlier" aria-label="Previous chapter"></button> <button id="later" aria-label="Next chapter"></button></div></div></div>
  <div id="scene">${scenes.map((s, i) => {
    const visual = i === 3 ? historicalSwipe : i >= 7 ? findingsChart(i) :
      `<div class="photo"><img loading="${i === 0 ? 'eager' : 'lazy'}" src="${s[2] || (i === 6 ? trendImage : profileImage)}" alt="${s[3]}"></div>`;
    return `<figure hidden>${visual}<figcaption><span>${s[3]}</span></figcaption></figure>`;
  }).join('')}</div>
- <div id="steps">${scenes.map((s, i) => `<button title="${s[0]}" aria-label="${s[0]}" data-step="${i}"></button>`).join('')}</div></div>
+ <div id="steps" role="group" aria-label="Story chapters">${scenes.map((s, i) => `<button aria-label="${s[0]}" data-step="${i}"></button>`).join('')}</div></div>
  <div id="chapters">${scenes.map(([k, title, , , a, b], i) => `<section><div class="kicker">${i === 0 || i === 16 ? `Part ${i === 0 ? 1 : 2} · ${parts[i === 0 ? 0 : 1].period}` : yearLabel(i + 1) + ' / ' + k}</div><h2>${title}</h2><p>${a}</p><p>${b}</p>${i === scenes.length - 1 ? `<p><b>Repair leaks early.</b> Use neighbourhood meters to find recurring leaks and repair burst pipes. Check whether households receive water for longer each day after repairs.</p>
  <p><b>Plan for dry spells.</b> Keep the Northern Collector Tunnel working when rivers have enough water to share. Agree in advance how to protect supplies for hospitals and schools when storage falls.</p>
  <button class="active" id="explore">Explore analysis →</button>` : i === 16 ? '<button id="modelLink">How the simulation works →</button>' : i === 0 ? '<button id="begin">Scroll to explore ↓</button>' : ''}</section>`).join('')}</div></div>`;
@@ -573,7 +573,7 @@ export function setupStory(
   }
   function go(n: number) {
     const c = chapters[n];
-    if (c)
+    if (c) {
       root.scrollBy({
         top:
           c.getBoundingClientRect().top -
@@ -581,6 +581,8 @@ export function setupStory(
           (innerWidth <= 800 ? el('stage').offsetHeight : 0),
         behavior: motion.matches ? 'instant' : 'smooth',
       });
+      if (motion.matches) sync();
+    }
   }
   root
     .querySelectorAll<HTMLButtonElement>('[data-part]')

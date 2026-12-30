@@ -10,7 +10,7 @@ export function animateStreams(
   const canvas = document.createElement('canvas');
   canvas.id = 'currentArrows';
   canvas.setAttribute('aria-hidden', 'true');
-  canvas.style.cssText = 'position:absolute;inset:0;pointer-events:none;width:100%;height:100%';
+  canvas.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none';
   map.getContainer().append(canvas);
   const ctx = canvas.getContext('2d')!;
   const routes = [...streams, outlet].map((f) => f.geometry.coordinates);
@@ -31,14 +31,19 @@ export function animateStreams(
   const heads = new Set(next);
   const tailLength = 16;
   function project() {
-    w = map.getContainer().clientWidth;
-    h = map.getContainer().clientHeight;
+    // Match the rendered map, even while the surrounding panel is resizing.
+    const base = map.getCanvas();
+    w = base.clientWidth;
+    h = base.clientHeight;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    if (!w || !h) return refresh();
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
       canvas.width = Math.round(w * ratio);
       canvas.height = Math.round(h * ratio);
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     }
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     paths = routes.map((r) => {
       const points: Vertex[] = [];
       for (const coord of r) {
@@ -116,12 +121,22 @@ export function animateStreams(
   };
   visible.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
-  map.on('move', project);
-  map.on('resize', project);
-  map.on('load', project);
+  // Camera events can precede the actual WebGL frame. Reproject only once
+  // per rendered camera change, including when playback is paused.
+  let dirty = true;
+  function invalidate() {
+    dirty = true;
+  }
+  map.on('move', invalidate);
+  map.on('resize', invalidate);
+  map.on('render', () => {
+    if (!dirty) return;
+    dirty = false;
+    project();
+  });
   map.on('remove', () => {
     cancelAnimationFrame(frame);
     document.removeEventListener('visibilitychange', refresh);
   });
-  project();
+  map.triggerRepaint();
 }

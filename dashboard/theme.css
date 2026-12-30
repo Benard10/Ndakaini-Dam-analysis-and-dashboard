@@ -4,23 +4,34 @@
 :root {
   color-scheme: dark;
   --gold: #ffe461;
-  --line: #303036;
-  --soft: #adaeb7;
+  /* Calcite dark palette. Keep data colours independent of UI state. */
+  --brand: #009af2;
+  --action-text: #80ceff;
+  --on-brand: #101010;
+  --canvas: #212121;
+  --surface: #2b2b2b;
+  --raised: #363636;
+  --hover: #404040;
+  --text: #ffffff;
+  --line: #545454;
+  --subtle-line: #4a4a4a;
+  --water: #76d9ed;
+  --ui: "Avenir Next", "Segoe UI", sans-serif;
+  --soft: #bfbfbf;
 }
 body {
   margin: 0;
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #0e0e11;
-  color: #f6f6f7;
+  background: var(--canvas);
+  color: var(--text);
   font:
-    14px/1.35 'Segoe UI',
-    sans-serif;
+    14px/1.35 var(--ui);
   font-variant-numeric: tabular-nums;
 }
 header {
-  background: #121215;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 header > div,
@@ -42,10 +53,10 @@ header > div {
   padding: 9px 1.25vw;
 }
 .brand svg {
-  background: var(--gold);
+  background: var(--brand);
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 5px;
 }
 h1,
@@ -68,26 +79,26 @@ details {
 }
 button,
 select {
-  border: 1px solid #37373d;
-  background: #202025;
-  border-radius: 7px;
-  color: #f5f5f6;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  border-radius: 2px;
+  color: var(--text);
   padding: 6px 10px;
-  font: 600 13px 'Segoe UI';
+  font: 600 13px var(--ui);
   cursor: pointer;
 }
 button:hover,
 select:hover {
-  background: #35353c;
+  background: var(--hover);
 }
 .active {
-  background: var(--gold);
-  color: #151515;
+  background: var(--brand);
+  color: var(--on-brand);
   border-color: transparent;
 }
 input {
   cursor: pointer;
-  accent-color: var(--gold);
+  accent-color: var(--brand);
 }
 main {
   flex: 1;
@@ -131,9 +142,9 @@ main > .row .note {
 }
 .stat,
 .panel {
-  border: 1px solid #292930;
-  border-radius: 11px;
-  background: #17171b;
+  border: 1px solid var(--subtle-line);
+  border-radius: 2px;
+  background: var(--surface);
   min-width: 0;
   min-height: 0;
 }
@@ -155,7 +166,7 @@ main > .row .note {
 .stat span,
 .stat small:last-child {
   font-size: 11px;
-  color: #b9bac3;
+  color: var(--soft);
   font-weight: 400;
 }
 .grid,
@@ -175,7 +186,7 @@ main > .row .note {
 #map {
   flex: 1;
   min-height: 0;
-  background: #242831;
+  background: var(--raised);
 }
 .mapcard > .row {
   position: absolute;
@@ -191,19 +202,19 @@ main > .row .note {
 }
 .mapcard button,
 .mapcard select {
-  background: #15161bf5;
+  background: var(--surface);
   box-shadow: 0 2px 8px #0003;
 }
 .mapcard button:hover {
-  color: var(--gold);
+  color: var(--action-text);
 }
 .mapkey {
   position: absolute;
   left: 10px;
   bottom: 9px;
   z-index: 2;
-  background: #121317ef;
-  border: 1px solid #414147;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 6px 10px;
   gap: 14px;
@@ -222,7 +233,7 @@ main > .row .note {
   color: #f0c673;
 }
 #source {
-  color: #c2c2c8;
+  color: var(--soft);
 }
 #map .pin {
   background: #101216;
@@ -233,8 +244,8 @@ main > .row .note {
   padding: 2px 6px;
 }
 #map .maplibregl-ctrl-group {
-  background: #18191d;
-  border: 1px solid #424349;
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 #map .maplibregl-ctrl-icon {
   filter: invert(1);
@@ -325,11 +336,11 @@ main > details[open] {
   z-index: 12;
   max-height: 80dvh;
   overflow: auto;
-  background: #19191f;
+  background: var(--surface);
   box-shadow: 0 0 0 100vmax #05050988;
-  border: 1px solid #43434b;
+  border: 1px solid var(--line);
   padding: 18px;
-  border-radius: 10px;
+  border-radius: 2px;
   font-size: 14px;
 }
 #tabs,
@@ -583,8 +594,8 @@ main > details[open] {
 }
 
 #tabs .active {
-  background: var(--gold);
-  color: #161616;
+  background: var(--brand);
+  color: var(--on-brand);
 }
 #map .maplibregl-ctrl-attrib {
   background: #121317d9;
@@ -603,10 +614,10 @@ main > details[open] {
   display: none;
 }
 #basinToggle {
-  color: var(--gold);
+  color: var(--action-text);
 }
 .maplibregl-popup-content {
-  background: #17171b;
+  background: var(--surface);
   color: white;
   padding: 14px 22px;
   font: 13px Segoe UI;
@@ -654,7 +665,7 @@ main > details[open] {
   font-style: normal;
 }
 .flowkey span {
-  color: #ffe461;
+  color: var(--gold);
 }
 @media (max-width: 900px) {
   .basinMode .grid.section .mapcard {
@@ -718,9 +729,9 @@ main > details[open] {
   gap: 4px;
   align-items: center;
   cursor: pointer;
-  background: #121317ef;
-  border: 1px solid #414147;
-  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 2px;
   color: #86e6ff;
   padding: 5px 8px;
   font-size: 12px;
@@ -747,7 +758,7 @@ body.fullMap .grid.expanded .mapcard {
   inset: auto 0 0;
   height: var(--dock);
   z-index: 11;
-  background: #101115;
+  background: var(--canvas);
   padding: 6px 10px 9px;
 }
 #dock:not([hidden]) {
@@ -765,7 +776,7 @@ body.fullMap .grid.expanded .mapcard {
   min-width: 0;
 }
 #when {
-  color: var(--gold);
+  color: var(--text);
   white-space: nowrap;
 }
 
@@ -888,11 +899,11 @@ body.fullMap .grid.expanded .mapcard {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #eceff1;
-  background: #121317ef;
-  border: 1px solid #414147;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
   padding: 5px 8px;
-  border-radius: 7px;
+  border-radius: 2px;
   font-size: 12px;
   cursor: pointer;
 }
@@ -906,7 +917,7 @@ body.fullMap .grid.expanded .mapcard {
 }
 #profile > text:last-of-type {
   paint-order: stroke;
-  stroke: #17171b;
+  stroke: var(--surface);
   stroke-width: 3px;
   stroke-linejoin: round;
 }
@@ -1073,19 +1084,20 @@ body.fullMap .grid.expanded .mapcard {
   display: flex;
   gap: 3px;
   padding: 3px;
-  background: #090a0c;
-  border: 1px solid #33343a;
-  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
 }
 #modes button {
   background: none;
   border: 0;
   padding: 6px 17px;
-  color: #bbbcc2;
+  color: var(--soft);
 }
 #modes button[aria-pressed='true'] {
-  background: var(--gold);
-  color: #161615;
+  background: #ffffff09;
+  box-shadow: inset 0 -3px var(--brand);
+  color: white;
 }
 .loadingAnalysis main,
 .loadingAnalysis header .tools,
@@ -1112,7 +1124,7 @@ body.fullMap .grid.expanded .mapcard {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: radial-gradient(circle, #19232b 0 48%, transparent 50%);
+  background: radial-gradient(circle, var(--canvas) 0 48%, transparent 50%);
 }
 .mapLoader::before,
 .mapLoader::after {
@@ -1130,7 +1142,7 @@ body.fullMap .grid.expanded .mapcard {
 .mapLoader::after {
   width: 14px;
   height: 34px;
-  background: linear-gradient(var(--gold) 50%, #b5d8e2 50%);
+  background: linear-gradient(var(--brand) 50%, #b5d8e2 50%);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   transform: rotate(32deg);
 }
@@ -1169,7 +1181,7 @@ body.fullMap .grid.expanded .mapcard {
   position: sticky;
   top: 0;
   height: 100cqh;
-  background: radial-gradient(ellipse, #1d2429, #0c0e10 77%);
+  background: var(--canvas);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   padding: 2vw;
@@ -1189,7 +1201,7 @@ body.fullMap .grid.expanded .mapcard {
     sans-serif;
   text-transform: uppercase;
   letter-spacing: 1.8px;
-  color: var(--gold);
+  color: var(--action-text);
   white-space: pre;
 }
 .chapterBar button {
@@ -1212,7 +1224,7 @@ body.fullMap .grid.expanded .mapcard {
   background: #45494b;
 }
 #steps button:is(:hover, [aria-current='true']):before {
-  background: var(--gold);
+  background: var(--brand);
 }
 #scene figure:not([hidden]) {
   height: 100%;
@@ -1241,14 +1253,14 @@ body.fullMap .grid.expanded .mapcard {
 }
 #scene figcaption,
 #chapters footer {
-  color: #b1bcc3;
+  color: var(--soft);
   font:
     13px/1.55 'Segoe UI',
     sans-serif;
 }
 #chapters {
-  background: #161719;
-  border-left: 1px solid #303337;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
 }
 #chapters section {
   display: flex;
@@ -1259,6 +1271,18 @@ body.fullMap .grid.expanded .mapcard {
   padding: 6vh 2.7vw;
   gap: 18px;
 }
+#chapters section:nth-child(even) {
+  background-color: var(--raised);
+}
+/* Mark the boundary without changing section heights or scroll positions. */
+#chapters section + section {
+  background-image:
+    linear-gradient(var(--brand), var(--brand)),
+    linear-gradient(#858585, #6f838d);
+  background-size: 48px 3px, 100% 1px;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
 #chapters h2 {
   font:
     normal clamp(32px, 3.35vw, 72px)/1.02 Georgia,
@@ -1268,9 +1292,8 @@ body.fullMap .grid.expanded .mapcard {
 }
 #chapters p {
   font:
-    clamp(15px, 1.14vw, 20px)/1.58 'Segoe UI',
-    sans-serif;
-  color: #d5dadc;
+    clamp(15px, 1.14vw, 20px)/1.6 var(--ui);
+  color: var(--text);
   margin: 0;
 }
 #chapters b {
@@ -1351,8 +1374,8 @@ body.fullMap .grid.expanded .mapcard {
   width: 100%;
   padding: 14px;
   border: 1px solid #34383c;
-  border-radius: 10px;
-  background: #101214;
+  border-radius: 2px;
+  background: var(--canvas);
 }
 #chapters #basinInfo h2 {
   display: block;
@@ -1395,12 +1418,6 @@ body.fullMap .grid.expanded .mapcard {
   gap: 12px;
   padding-block: 24px;
 }
-@media (min-width: 801px) {
-  #chapters section:nth-child(3) p {
-    font-size: 14px;
-    line-height: 1.45;
-  }
-}
 body:not(.fullMap) #basinToggle {
   display: none;
 }
@@ -1424,8 +1441,8 @@ body.fullMap.basinMode .mapcard > .row {
   position: absolute;
   right: 10px;
   z-index: 4;
-  background: #141519f7;
-  border: 1px solid #42454b;
+  background: var(--surface);
+  border: 1px solid var(--line);
   box-shadow: 0 4px 18px #0005;
 }
 #layersTab {
@@ -1435,12 +1452,12 @@ body.fullMap.basinMode .mapcard > .row {
   gap: 7px;
   height: 34px;
 }
-#layersTab svg,
+#layersTab::before,
 #layersTab[aria-expanded='true'] {
-  color: var(--gold);
+  color: var(--action-text);
 }
 #layersTab[aria-expanded='true'] span {
-  transform: rotate(180deg);
+  transform: rotate(225deg);
 }
 #layerPanel {
   top: 50px;
@@ -1448,7 +1465,7 @@ body.fullMap.basinMode .mapcard > .row {
   width: min(296px, calc(100% - 62px));
   overflow: auto;
   overscroll-behavior: contain;
-  border-radius: 11px;
+  border-radius: 2px;
   padding: 11px;
   font-size: 12px;
   scrollbar-width: thin;
@@ -1475,7 +1492,7 @@ body.fullMap.basinMode .mapcard > .row {
 }
 .mapBase {
   justify-content: space-between;
-  color: #bbc2cc;
+  color: var(--soft);
 }
 body #layerPanel #base {
   max-width: 75%;
@@ -1541,7 +1558,7 @@ summary .ofmCredit {
   float: right;
   background: none;
   padding: 0;
-  color: #b5bcc6;
+  color: var(--soft);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -1624,7 +1641,7 @@ summary .ofmCredit a:hover {
 }
 main > details[open] h3 {
   margin: 1.3em 0 0.4em;
-  color: #ffe461;
+  color: var(--text);
   font-size: 16px;
 }
 main > details[open] p {
@@ -1639,7 +1656,7 @@ main > details[open] a {
 
 #flowDetails details {
   max-width: 66ch;
-  border: 1px solid #414149;
+  border: 1px solid var(--line);
   padding: 10px;
   border-radius: 8px;
 }
@@ -1674,7 +1691,7 @@ main > details[open] .sourceLong {
 }
 #mapSources dt {
   font-weight: 600;
-  color: #f5f5f6;
+  color: var(--text);
 }
 #mapSources dd {
   color: #d9dcdf;
@@ -1702,14 +1719,13 @@ main > details[open] .sourceLong {
   font-size: clamp(14px, 1.4vw, 21px);
   font-variant-numeric: tabular-nums;
   padding: 1em 1.5em 1.4em;
-  background: #14181cec;
-  border: 1px solid #30383f;
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--subtle-line);
+  border-radius: 2px;
 }
 .finding h3 {
   font:
-    normal 1.6em Georgia,
-    serif;
+    500 1.35em/1.25 var(--ui);
   margin: 0.25em 0 1em;
 }
 .barRow,
@@ -1736,7 +1752,7 @@ main > details[open] .sourceLong {
 .track i,
 .annualBars i {
   display: block;
-  background: #69d6e9;
+  background: var(--water);
   height: 100%;
 }
 .barRow:last-child .track i,
@@ -1751,7 +1767,7 @@ main > details[open] .sourceLong {
   height: 0.36em;
 }
 .compareRow:nth-child(2) {
-  color: #b7c4cc;
+  color: var(--soft);
 }
 .annualBars {
   height: clamp(115px, 32cqh, 350px);
@@ -1797,7 +1813,7 @@ main > details[open] .sourceLong {
 }
 .milestone {
   grid-template-columns: 3.5em 1fr;
-  border-top: 1px solid #354047;
+  border-top: 1px solid var(--subtle-line);
   padding-top: 1em;
 }
 .milestone b {
@@ -1805,7 +1821,7 @@ main > details[open] .sourceLong {
 }
 .deficit {
   margin-top: 1.4em;
-  border-top: 1px solid #354047;
+  border-top: 1px solid var(--subtle-line);
   padding-top: 0.6em;
 }
 .deficit strong {
@@ -1852,7 +1868,7 @@ main > details[open] .sourceLong {
 .annualBars:after {
   position: absolute;
   right: calc(100% + 5px);
-  color: #b7c4cc;
+  color: var(--soft);
   font-size: 0.8em;
 }
 .annualBars:before {
@@ -1906,12 +1922,12 @@ header .brand svg {
   line-height: 1.18;
   padding: 0;
 }
-.modelRanks .barRow:first-child,
+.modelRanks .barRow:first-child { color: var(--gold); }
 .limits button[aria-pressed='true'] {
-  color: #ffe461;
+  color: var(--action-text);
 }
 .modelRanks .barRow:first-child .track i {
-  background: #ffe461;
+  background: var(--gold);
 }
 .finding:has(.outlook) {
   flex: 1 1 0;
@@ -1966,8 +1982,8 @@ header .brand svg {
   white-space: normal;
 }
 .limits button[aria-pressed='true'] {
-  border-color: #ffe461;
-  background: #312e1d;
+  border-color: var(--brand);
+  background: var(--raised);
 }
 #futureReading {
   font-size: 0.8em;
@@ -2002,7 +2018,7 @@ header .brand svg {
 
 #status.future,
 #scenario {
-  color: #69d7ee;
+  color: var(--water);
 }
 #scenario {
   width: 98px;
@@ -2030,7 +2046,7 @@ header .brand svg {
   flex: 1;
   text-align: center;
   font-size: 0.8em;
-  color: #69d7ee;
+  color: var(--water);
 }
 .decadeReadings span:nth-child(2) {
   color: #ffa565;
@@ -2044,12 +2060,12 @@ header .brand svg {
 }
 .decadeYear {
   margin-top: 0.65em;
-  color: #ffe461;
+  color: var(--text);
 }
 .decadeYear input {
   flex: 1;
   min-width: 0;
-  accent-color: #ffe461;
+  accent-color: var(--brand);
 }
 @media (max-width: 800px) {
   .decadeChart {
@@ -2088,11 +2104,11 @@ header .brand svg {
   text-align: left;
   border: 0;
   border-radius: 0;
-  border-top: 2px solid #40474d;
+  border-top: 2px solid var(--line);
   padding: 8px 10px;
   background: transparent;
   white-space: normal;
-  color: #b1bbc1;
+  color: var(--soft);
 }
 .partNav span {
   display: block;
@@ -2106,12 +2122,12 @@ header .brand svg {
   font-weight: 600;
 }
 .partNav button[aria-pressed='true'] {
-  border-color: #ffe461;
+  border-color: var(--brand);
   color: white;
-  background: linear-gradient(#ffe46110, transparent);
+  background: transparent;
 }
 .partNav button[aria-pressed='true'] span {
-  color: #ffe461;
+  color: var(--action-text);
 }
 .partNav button:hover {
   background: #ffffff10;
@@ -2136,7 +2152,7 @@ header .brand svg {
 .pathKey {
   justify-content: center;
   gap: 2em;
-  color: #69d7ee;
+  color: var(--water);
   font-size: 0.85em;
 }
 .compareFuture b:first-child {
@@ -2156,8 +2172,8 @@ header .brand svg {
   font-size: 0.9em;
 }
 .driverPath button[aria-pressed='true'] {
-  color: #ffe461;
-  border-color: #ffe461;
+  color: var(--action-text);
+  border-color: var(--brand);
 }
 #driverText {
   line-height: 1.45;
@@ -2262,7 +2278,7 @@ header .brand svg {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--brand);
   border: 2px solid #fff;
   box-shadow: 0 2px 9px #0009;
 }
@@ -2369,7 +2385,7 @@ header .brand svg {
   background: var(--gold);
 }
 .pathKey span:last-child:before {
-  background: #69d7ee;
+  background: var(--water);
 }
 @media (max-width: 800px) {
   .pathKey {
@@ -2386,19 +2402,20 @@ header .brand svg {
 }
 
 #chapters .simulationName {
-  color: var(--gold);
+  color: var(--text);
   font-weight: 650;
 }
 #modelLink {
-  color: var(--gold);
-  border-color: #776a37;
-  background: #26241c;
+  color: var(--action-text);
+  border-color: var(--brand);
+  background: var(--raised);
   padding: 8px 13px;
   height: auto;
 }
 #modelLink:hover,
 #modelLink:focus-visible {
-  border-color: var(--gold);
+  border-color: var(--action-text);
+  background: var(--hover);
 }
 
 /* Give the five year comparisons the space left beneath the chapter heading. */
@@ -2423,14 +2440,14 @@ header .brand svg {
   margin: 0;
 }
 .reportedComparison .compareRow:first-child {
-  color: #b7c4cc;
+  color: var(--soft);
   font-size: 0.9em;
   grid-template-columns: 3.61em 1fr 1fr;
   gap: 1.11em;
 }
 .reportedComparison .compareRow small {
   float: right;
-  color: #b7c4cc;
+  color: var(--soft);
   font-size: 0.8em;
   line-height: 1.5;
 }
@@ -2491,7 +2508,7 @@ header .brand svg {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #69d7ee;
+  color: var(--water);
   font-size: 0.86em;
   font-weight: 600;
 }
@@ -2499,7 +2516,7 @@ header .brand svg {
   content: '';
   width: 22px;
   height: 3px;
-  background: #69d7ee;
+  background: var(--water);
   border-radius: 3px;
 }
 @media (max-width: 800px) {
@@ -2541,11 +2558,11 @@ header .brand svg {
   border-top: 1px solid #343c43;
 }
 .closingFindings b {
-  color: var(--gold);
+  color: var(--text);
   font-size: 1.05em;
 }
 .closingFindings > div:last-child b {
-  color: #69d7ee;
+  color: var(--water);
 }
 .closingFindings p {
   margin: 0;
@@ -2555,9 +2572,6 @@ header .brand svg {
 #chapters section:last-child {
   gap: clamp(10px, 1.5vh, 18px);
   padding-block: 3vh;
-}
-#chapters section:last-child p {
-  line-height: 1.45;
 }
 @media (max-width: 800px), (max-height: 620px) {
   .finding:has(.closingFindings) {
@@ -2593,5 +2607,234 @@ header .brand svg {
   }
   .closingFindings p {
     line-height: 1.24;
+  }
+}
+
+/* Shared navigation and keyboard feedback */
+#modes button:hover { background: #ffffff12; color: white; }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--action-text);
+  outline-offset: 2px;
+}
+#chapters section > .kicker::before {
+  content: "";
+  display: inline-block;
+  width: 2.2em;
+  height: 2px;
+  vertical-align: middle;
+  margin-right: .8em;
+  background: currentColor;
+}
+#chapters h2 { letter-spacing: -.025em; line-height: 1.08; }
+#scene figcaption { color: var(--soft); }
+.chapterBar button { background: transparent; }
+.chapterBar button:enabled:hover { background: var(--hover); }
+
+.stat { box-shadow: inset 0 2px var(--line); }
+.stat strong { color: #adf0ff; }
+main article h2, #dock h2 { font-weight: 600; letter-spacing: .01em; }
+#map .maplibregl-ctrl-group, #layersTab, #layerPanel, .mapkey {
+  border-radius: 2px;
+}
+
+/* Compact segmented navigation and action buttons */
+#modes {
+  gap: 0;
+  padding: 0;
+  background: var(--canvas);
+  border-color: var(--line);
+}
+#modes button { border-radius: 0; min-height: 30px; }
+#modes button[aria-pressed='true'], #tabs .active {
+  background: var(--brand);
+  color: var(--on-brand);
+  box-shadow: none;
+}
+#modes button[aria-pressed='false']:hover, select:hover {
+  background: var(--hover);
+  border-color: var(--soft);
+}
+select:focus-visible, #layersTab[aria-expanded='true'] { border-color: var(--brand); }
+.partNav button[aria-pressed='true'] {
+  background: linear-gradient(#009af21c, transparent);
+}
+.chapterBar button, .playback button {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  padding: 0;
+  width: 32px;
+  height: 28px;
+  color: var(--text);
+}
+.playback button { width: 24px; height: 23px; }
+.chapterBar button:disabled { cursor: default; }
+#steps button:focus-visible::before, #steps button:hover::before {
+  background: var(--action-text);
+}
+.controlHint {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  max-width: calc(100vw - 12px);
+  padding: 5px 9px;
+  background: var(--text);
+  color: var(--canvas);
+  font: 600 12px/1.4 var(--ui);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px #0006;
+}
+#range { cursor: ew-resize; margin-inline: 0; }
+#range:focus-visible { outline-offset: 1px; }
+#range:hover { accent-color: var(--action-text); }
+
+/* Layer visibility switches retain the native checkbox interaction. */
+.layerHeading {
+  position: sticky;
+  top: -11px;
+  z-index: 1;
+  margin: -11px -11px 8px;
+  padding: 5px 10px;
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
+}
+.layerHeading h2 { display: block; }
+#layerPanel { scroll-padding-top: 44px; }
+@media (max-width: 430px) {
+  .layerHeading { top: -8px; margin: -8px -8px 8px; }
+}
+#closeLayers {
+  font: 20px/1 var(--ui);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+}
+#closeLayers:hover, .layerOptions label:hover { background: var(--hover); }
+.mapBase, .layerOptions, .mapFoot { border-color: var(--subtle-line); }
+.layerOptions h3 {
+  grid-column: 1/-1;
+  margin: 3px 0;
+  color: var(--soft);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font: 600 11px/1.4 var(--ui);
+}
+.layerOptions h3:not(:first-child) {
+  border-top: 1px solid var(--subtle-line);
+  padding-top: 9px;
+}
+.layerOptions input {
+  appearance: none;
+  flex: none;
+  width: 28px;
+  height: 16px;
+  border-radius: 10px;
+  border: 1px solid #999;
+  background: var(--canvas);
+  padding: 2px;
+}
+.layerOptions input::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+}
+.layerOptions input:checked { background: var(--brand); border-color: var(--brand); }
+.layerOptions input:checked::before { transform: translateX(12px); background: var(--on-brand); }
+.layerOptions input:disabled { opacity: .5; cursor: default; }
+@media (forced-colors: active) {
+  .layerOptions input { appearance: auto; padding: 0; }
+  .layerOptions input::before { display: none; }
+}
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: '';
+  display: inline-block;
+  vertical-align: .12em;
+  width: 6px;
+  height: 6px;
+  margin: 0 9px 0 2px;
+  border: solid var(--action-text);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+details[open] > summary::before { transform: translateY(-2px) rotate(45deg); }
+summary:hover { color: var(--text); }
+#analysisLoading .mapLoader { margin: 0 auto 12px; }
+#analysisLoading .loadingLabel { position: static; clip-path: none; color: var(--soft); }
+#warn:not(:empty), #analysisError:not([hidden]) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid #ff8b78;
+  padding: 12px 16px;
+  max-width: min(410px, 95vw);
+  overflow-wrap: anywhere;
+  box-shadow: 0 3px 16px #0006;
+}
+#warn:not(:empty) { bottom: 12px; right: 12px; z-index: 20; }
+
+/* The build supplies each control's --glyph from icons.cjs. */
+:is(#modes button, #tabs button, #export, #layersTab, #closeLayers,
+  .mapActions button, .mapBase label, #motion, #fold, #earlier, #later,
+  #prev, #next, .layerOptions label, main > details > summary)::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--glyph) center / contain no-repeat;
+  border: 0;
+  margin: 0 6px 0 0;
+  transform: translateY(-1px);
+}
+:is(#earlier, #later, #prev, #next, #layersTab, #closeLayers, .layerOptions label)::before {
+  margin: 0;
+  transform: none;
+}
+#closeLayers { display: grid; place-items: center; }
+#layersTab span {
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#layersTab[aria-expanded='true'] span { transform: translateY(2px) rotate(225deg); }
+.layerOptions input { order: -1; }
+.layerOptions label::before, .mapBase label::before { color: var(--soft); }
+.layerOptions label:has(:checked)::before { color: var(--action-text); }
+.layerOptions label { gap: 5px; }
+.mapActions button { white-space: nowrap; }
+.mapActions button::before, .mapBase label::before { margin-right: 4px; }
+main > details > summary::before { color: var(--action-text); }
+main > details > summary::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 8px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+main > details[open] > summary::after { transform: rotate(225deg); }
+@media (max-width: 600px) {
+  #modes button { padding-inline: 6px; }
+  #modes button::before { margin-right: 4px; }
+}
+@media (max-width: 369px) {
+  #modes button::before, .mapActions button::before { display: none; }
+}
+@media (forced-colors: active) {
+  :is(#earlier, #later, #prev, #next, #closeLayers)::before {
+    forced-color-adjust: none;
+    background: ButtonText;
   }
 }

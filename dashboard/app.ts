@@ -135,8 +135,9 @@ const map = new ml.Map({
       },
       reserve: { type: 'geojson', data: fc(forest) },
       drainage: { type: 'geojson', data: fc(hydro.catch) },
-      rivers: { type: 'geojson', data: fc(hydro.streams) },
-      exit: { type: 'geojson', data: fc(hydro.down) },
+      // Preserve the same bends used by the flow overlay at every zoom.
+      rivers: { type: 'geojson', data: fc(hydro.streams), tolerance: 0, maxzoom: 15 },
+      exit: { type: 'geojson', data: fc(hydro.down), tolerance: 0, maxzoom: 15 },
       mouths: { type: 'geojson', data: fc(hydro.points) },
 
       aerial: {
@@ -693,13 +694,14 @@ function render(k: number, duration = 0) {
   $('year').value = String(r.year);
   $('quarter').value = 'Q' + r.q;
   $('range').value = String(i);
+  $('range').setAttribute('aria-valuetext', `Q${r.q} ${r.year}`);
   $('date').textContent = r.year + ' · Q' + r.q;
   const future = i >= cutoff;
   $('status').textContent = future ? outlookLabel() : r.estimated ? 'Gap filled' : 'From imagery';
   $('status').classList.toggle('est', r.estimated);
   $('status').classList.toggle('future', future);
   $('scenario').hidden = !future;
-  $('export').textContent = future && !basinMode ? '↓ Outlook CSV' : '↓ Export CSV';
+  $('export').textContent = future && !basinMode ? 'Outlook CSV' : 'Export CSV';
   $('stats').innerHTML = keys
     .map((key, j) => {
       const delta = i ? r[key] - rows[i - 1][key] : 0;
@@ -861,6 +863,8 @@ for (const id of ['mapTab', 'sectionTab'])
     document.querySelector('.grid')!.classList.toggle('section', section);
     $('sectionTab').classList.toggle('active', section);
     $('mapTab').classList.toggle('active', !section);
+    $('mapTab').setAttribute('aria-pressed', String(!section));
+    $('sectionTab').setAttribute('aria-pressed', String(section));
     resizePanels();
   };
 const observer = new ResizeObserver(resizePanels);
@@ -947,6 +951,7 @@ function showLayers(open: boolean) {
   if (!open && panel.contains(document.activeElement)) tab.focus({ preventScroll: true });
 }
 tab.onclick = () => showLayers(!!panel.hidden);
+document.getElementById('closeLayers')!.onclick = () => showLayers(false);
 function outsidePanel(e: Event) {
   if (!panel.hidden && !panel.contains(e.target as Node) && !tab.contains(e.target as Node))
     showLayers(false);

@@ -23,8 +23,8 @@
 </p>
 <p align="center" style="width:100%;text-align:center">
   <a href="#using-the-dashboard">Dashboard guide</a>   ·  
-  <a href="#notebook-data-processing-and-analysis">Notebook workflow</a>   ·  
-  <a href="#notebook-figures-and-maps">23 figures and maps</a>
+  <a href="#analysis-workflow">Workflow diagram</a>   ·  
+  <a href="#notebook-figures-and-maps">Step-by-step results</a>
     ·  
   <a href="../Data/README.md">Data catalogue</a>
     ·  
@@ -33,6 +33,22 @@
   <a href="Ndakaini_Offline.html">Offline dashboard</a>
 </p>
 </div>
+
+## Analysis workflow
+
+[![Ndakaini workflow with Q3 and Q4 satellite water masks, the stream network and simulated capacity](../docs/figures/workflow.png)](../notebook-workflow.svg)
+
+[Open the full-resolution diagram](../notebook-workflow.svg) · [View the PNG](../docs/figures/workflow.png) · [Follow all 23 steps](#notebook-figures-and-maps) · [Read the processing methods](../docs/README.md)
+
+**Follow the two branches.** Satellite pixels provide the area used to estimate storage. Elevation cells provide the paths used to map drainage. Both appear in the dashboard. Only the quarterly storage series drives the simulation.
+
+| Follow a result | What you can verify |
+| --- | --- |
+| [1–4 · Satellite classification](#satellite-results) | 20 m pixels → water area → accepted or interpolated quarter |
+| [5–10 · Terrain and storage](#reservoir-results) | Drainage cells → streams and inflow, then a separate check of the bed profile and shoreline model |
+| [11–15 · Catchment evidence](#catchment-results) | Inlet areas, forest overlap, rainfall weights and annual comparisons |
+| [16–19 · Simulation and testing](#simulation-results) | 68 quarters → 67 transitions → 10,000 paths per scenario → historical errors |
+| [20–23 · Maps and delivery](#delivery-results) | Scenario percentiles → shoreline polygons → nine dashboard files |
 
 ## Using the dashboard
 
@@ -110,22 +126,60 @@ The hosted page reads the first five files when Story opens. Analysis loads the 
 
 ## Notebook data processing and analysis
 
-The [notebook](../Ndakaini_Dam_Water_Security_2010_2036.ipynb) reconstructs 68 quarters of storage from satellite imagery. The Monte Carlo simulations use the 67 changes between those estimates. A separate catchment analysis compares rainfall, runoff and forest loss with storage changes. Those comparisons do not drive the forecasts.
+[Open the illustrated processing guide](../docs/README.md) for the inputs, calculations, intermediate maps and checks behind all 23 sections.
 
-<div align="center" style="width:100%;text-align:center">
-  <img src="../notebook-workflow.svg" width="800" style="max-width:100%;height:auto" alt="Four phases from satellite and catchment data through storage reconstruction, Monte Carlo forecasting and low-storage risk assessment to nine dashboard JSON files">
-</div>
+### What the satellite actually recorded
+
+![Q3 and Q4 2026 median water index beside the classified masks](../docs/figures/water-index.png)
+
+The two left panels show the saved **quarterly median MNDWI** grids. Blue in the right panels marks pixels above 0.05. The detected water area fell from 2.1504 to 1.6112 km². Each pixel represents 400 m². The supplied run uses saved measurements for the other 66 quarters. It does not include the individual raw scene bands.
+
+![Water lost and gained, a magnified detail, and the effect of changing the classification threshold](../docs/figures/water-change.png)
+
+On the common valid grid, 1,349 cells changed from water to non-water and one changed in the other direction. The net loss of 1,348 pixels equals **0.5392 km²**. Eight cells valid in only one quarter were excluded from this comparison. The enlarged square shows the 800 m window with the most changes.
+
+[Compare the pixel mask with the modelled dashboard outline](../docs/figures/shoreline.png) · [Check the original areas](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_timeseries_2010_2026.csv) · [Rebuild the figures](../docs/README.md#rebuild-the-six-processing-figures)
+
+### How the processing stages connect
+
+The [notebook](../Ndakaini_Dam_Water_Security_2010_2036.ipynb) answers two different questions. **How much water was stored?** Satellite observations provide a quarterly water area, which the reservoir model converts to storage. **Where does water enter?** A 15 m digital terrain model (DTM) provides the drainage paths. TerraClimate runoff provides the inflow estimate. Only the storage history feeds the Monte Carlo model.
+
+[Follow the DTM processing steps](../hydrology/README.md) · [Inspect the mapped streams](../Data/Outputs/Notebook/Layers/Vector/streams.geojson) · [Check the inlet points](../Data/Outputs/Notebook/Layers/Vector/crossings.geojson)
 
 ### How the notebook prepares and analyses the data
 
-| Sections | Processing step                                                                                                                                                                            | What to check                                                                                                                                                                           |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1–4     | Load the dam boundary and prepare quarterly Landsat and Sentinel-2 water masks on a 20 m grid.                                                                                             | Check the image tiles and coverage. Accept at least 95% coverage and water areas of 0.35–2.80 km².                                                                                    |
-| 5–6     | Trace the drainage area from terrain, estimate inflow from runoff and build the [reservoir profile](../Data/Outputs/Notebook/Tables/ndakaini_cross_section_profile.csv).                       | Inspect the stream outlets and the north–south cross-section.                                                                                                                          |
-| 7–10    | Fill internal gaps of up to three quarters in water area, then estimate elevation and volume. Compare shorelines and test the water threshold.                                             | The [quarterly record](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_interpolated.csv) contains 58 accepted estimates, nine interpolations and one provisional estimate.               |
-| 11–15   | Check the drainage divide and compare rainfall and tree-cover loss with storage changes.                                                                                                   | Review the [catchment evidence](../Data/Outputs/Notebook/Tables/catchment_evidence.csv). The comparisons cannot establish causation.                                                        |
-| 16–19   | Assemble the [history](../Data/Outputs/Notebook/Tables/Validation/quarterly_history.csv) and use 67 quarterly changes to simulate 40 quarters under baseline, pressure and recovery scenarios. | Compare [historical checks](../Data/Outputs/Notebook/Tables/Validation/monte_carlo_checks.csv) with [low-storage frequencies](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_decade.csv). |
-| 20–23   | Map [40 shorelines for one run](../Data/Outputs/Notebook/Layers/Vector/Forecast/monte_carlo_example.geojson), summarise all runs and verify the dashboard files.                               | Check the final inventory and reload the dashboard.                                                                                                                                     |
+| Section | Processing step | Result to verify |
+| --- | --- | --- |
+| 1–3.1 | Project the dam margin to UTM 37S. Align Landsat (2010–2015) and Sentinel-2 (2016–2026) to a 20 m grid. Screen invalid pixels using each sensor’s quality flags. | Check that the mask covers the same reservoir footprint in both periods. |
+| 2.3–2.4, 4 | Take the quarterly median water index (MNDWI) per pixel. Count pixels above 0.05 and multiply by 400 m². Require ≥95% coverage and 0.35–2.80 km² of water. Fill internal gaps of at most three quarters in Section 4. | The [quarterly record](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_interpolated.csv) has 58 accepted estimates, nine interpolations and one provisional estimate. |
+| 5.1–5.2 | Read the [GEM-15 DTM](../Data/Inputs/Imagery/gem15_dtm.tif), rasterise the lake at 2,041 m, fill voids and route flow across the eight neighbouring cells. | Inspect the [routing grid](../Data/Outputs/Notebook/Layers/Raster/routing.npz), [basin mask](../Data/Outputs/Notebook/Layers/Raster/catchment_mask.tif) and [upstream area](../Data/Outputs/Notebook/Layers/Raster/accumulation_km2.tif). |
+| 5.4 · Streams | Keep basin land cells draining ≥0.5 km². Trace downstream from each headwater and junction. Stop at the next junction or the lake and snap lake entries to the dam margin. | 5,408 channel cells form **53 reaches and five inlets**. The separate [outlet route](../Data/Outputs/Notebook/Layers/Vector/downstream.geojson) is unverified. |
+| 5.3–5.4 · Inflow | Intersect TerraClimate cells with 68.9870 km² of contributing land. Weight runoff by overlap, convert mm to m³ and divide by elapsed seconds. | Check [monthly inflow](../Data/Outputs/Notebook/Tables/monthly_inflow.csv) and [quarterly totals](../Data/Outputs/Notebook/Tables/quarterly_flows.csv). The supplied runoff record ends in 2021. |
+| 6–10 | Inspect the [north–south profile](../Data/Outputs/Notebook/Tables/ndakaini_cross_section_profile.csv). Review the coverage flags and modelled storage, then compare water thresholds of 0.00, 0.05 and 0.10. | Check the sensitivity of storage to the shoreline definition. The profile below the water is modelled. |
+| 11–14 | Plot the terrain and drainage network, inspect the shoreline crossings and intersect the gazetted forest boundary with the catchment. | Compare the [stream map](../Data/Outputs/Notebook/Imagery/Charts/catchment.png) with the 71.79 km² basin and 44.78 km² reserve overlap. |
+| 15 | Weight CHIRPS rainfall over the basin. Compare October–November rain and prior-year tree loss with the Q3-to-Q4 water-level change. | Inspect [catchment evidence](../Data/Outputs/Notebook/Tables/catchment_evidence.csv). These associations alone cannot identify the cause of a decline. |
+| 16–19 | Build [68 quarterly records](../Data/Outputs/Notebook/Tables/Validation/quarterly_history.csv). Fit the seasonal storage model using 67 changes and simulate 10,000 paths per scenario for 40 quarters. | Review [historical checks](../Data/Outputs/Notebook/Tables/Validation/monte_carlo_checks.csv) at horizons up to 12 quarters. |
+| 20–22 | Convert simulated storage to water levels and shoreline polygons. Count runs crossing below 21 million m³ at least once in 2027–2036. | Compare the [40 outlines for Run 9,183](../Data/Outputs/Notebook/Layers/Vector/Forecast/monte_carlo_example.geojson) with [risk across all runs](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_decade.csv). |
+| 23 | Validate the nine [dashboard files](../Data/Outputs/Dashboard/) and refresh the [inventory](../Data/inventory.csv). | Reload the hosted app to see updated data. Rebuild the standalone HTML to include those changes offline. |
+
+### How the DTM produces the stream network
+
+![Source terrain, contributing area, selected channel cells and extracted stream reaches](../docs/figures/drainage.png)
+
+**Read the map from the headwaters towards the dam.** A 15 m × 15 m cell contributes 225 m². A channel begins when at least 2,223 cells drain through one location. The notebook follows downstream links from 29 headwaters and 24 junctions. Each of those 53 starting points produces one line in [streams.geojson](../Data/Outputs/Notebook/Layers/Vector/streams.geojson).
+
+Five lines enter the reservoir. Together their upstream areas total 66.13 km². Smaller drainage paths also reach the shore, so the inflow calculation uses the full **68.99 km² of contributing land**. The **71.79 km² catchment** includes the water surface. The animated highlights show the direction of the modelled paths. Their speed does not measure discharge.
+
+[See the routing algorithm, inlet areas, checks and worked inflow example](../hydrology/README.md)
+
+### What to rerun when an input changes
+
+| Change | Rerun and verify |
+| --- | --- |
+| New DTM window or dam margin | Rerun from the start when the margin changes. Regenerate any cached imagery and water areas tied to the old footprint. For a DTM change alone, replace the cached DTM and rerun from Section 5 through Section 23. Check that the basin stays inside the raster. |
+| Different stream threshold | Edit the upstream-area test in `make_basin_layers()` and rerun Section 5.4, including its call cell. Refresh Sections 11–14 and the final checks. Reach and inlet counts can change. The full catchment and climate weights should stay the same. |
+| Additional climate months | Update `climate_grid.csv` and rerun from Section 5. Check for three complete months before interpreting a new quarterly inflow. |
+| Dashboard code or offline data | Follow the [dashboard build instructions](#build-the-dashboard-separately). The Pages workflow copies committed outputs. It does not run the notebook or rebuild the app. |
 
 ### Where the files go
 
@@ -196,7 +250,11 @@ The [Pages workflow](../.github/workflows/pages.yml) publishes the root page, ho
 
 For a data-only update, commit the nine processed JSON files and push to `main`. For application changes, build separately and commit the generated pages and web modules. The workflow publishes the committed files.
 
-Local backups, development dependencies and optional screenshot intermediates are excluded from the active data inventory.
+### Files to keep during cleanup
+
+Keep the five `dashboard/story-*.jpg` images, the HTML files, `dashboard/web/` and all nine dashboard JSON files. The app needs them at runtime or during publishing. Keep `dashboard/capture-assets/` for rebuilding the story imagery and `Data/Inputs/` for offline reproduction. The routing grids under `Data/Outputs/Notebook/Layers/Raster/` are analysis outputs used to trace streams.
+
+Dashboard tests regenerate `check*.jpg`, `future*.jpg`, `profile-*.png` and `animated-streams.jpg` in the dashboard folder. Those previews and Python bytecode caches can be removed after review. Keep personal archives and backups separate from the active data inventory.
 
 </details>
 
@@ -469,46 +527,261 @@ Chapter 23 brings together the historical findings, the example dry spell in run
 
 ## Notebook figures and maps
 
-All 23 figures below come from the [notebook imagery folder](../Data/Outputs/Notebook/Imagery/). They appear beneath their plotting cells. Section 3 includes a satellite preview, and Sections 8 and 17 each include a second figure.
+Read these tables alongside the corresponding notebook cells. The values come from the supplied run. The linked files let you check the full records behind each example. [Return to the workflow diagram](#analysis-workflow).
 
-<details>
-<summary>Figures 1–9 · Satellite imagery, water area and storage</summary>
+<a id="satellite-results"></a>
 
 ### 1 · The reservoir boundary
+<!-- results:1 -->
+
+**1.1 · Files needed to read the dam margin**
+
+| Component | Role | Bytes |
+| --- | --- | --- |
+| .shp | Geometry | 9,164 |
+| .shx | Feature index | 108 |
+| .dbf | Attributes | 207 |
+| .prj | Coordinate system | 138 |
+
+[Inspect Vector](../Data/Inputs/Vector)
+
+**1.2 · Geometry checks**
+
+| Features | Geometry | Valid | Source projection |
+| --- | --- | --- | --- |
+| 1 | Polygon | 1 of 1 | EPSG:4326 |
+
+[Inspect Vector](../Data/Inputs/Vector)
+
+**1.3 · Projected area and geographic centre**
+
+| Mapped area | Design area | Longitude | Latitude |
+| --- | --- | --- | --- |
+| 2.802 km² | 2.800 km² | 36.83793° | -0.81863° |
+
+[Inspect Vector](../Data/Inputs/Vector)
+
+**1.4 · Bounds of the fixed search window**
+
+| West | South | East | North |
+| --- | --- | --- | --- |
+| 36.81818° | -0.82580° | 36.85151° | -0.80775° |
+
+[Inspect boundary.png](../Data/Outputs/Notebook/Imagery/Charts/boundary.png)
+
+<!-- /results -->
+
 
 ![The reservoir boundary](../Data/Outputs/Notebook/Imagery/Charts/boundary.png)
 
 ### 2 · From area to storage
+<!-- results:2 -->
+
+**2.1 · Check the assumed storage curve**
+
+| Area (km²) | Level (m) | Volume (million m³) | Capacity |
+| --- | --- | --- | --- |
+| 0.00 | 1,978.00 | 0.00 | 0.0% |
+| 0.70 | 2,009.50 | 8.75 | 12.5% |
+| 2.80 | 2,041.00 | 70.00 | 100.0% |
+
+[Inspect geometry.png](../Data/Outputs/Notebook/Imagery/Charts/geometry.png) · These are calibration examples, not field observations.
+
+**2.2 · Read the saved median index grids**
+
+| Quarter | Rows × columns | Valid pixels | Water pixels | Water (km²) |
+| --- | --- | --- | --- | --- |
+| 2026Q3 | 101 × 186 | 7,005 | 5,376 | 2.1504 |
+| 2026Q4 | 101 × 186 | 7,011 | 4,028 | 1.6112 |
+
+[Inspect 8c669d48b17d](../Data/Inputs/Imagery/mndwi/8c669d48b17d) · 20 m pixels. The original scene bands are not included.
+
+**2.3 · Apply the coverage and area tests**
+
+| Quarter | Coverage | Raw area (km²) | Decision |
+| --- | --- | --- | --- |
+| 2010Q2 | 5.32% | 0.0908 | low coverage |
+| 2026Q3 | 99.90% | 2.1504 | accepted |
+| 2026Q4 | 99.99% | 1.6112 | accepted |
+
+[Inspect ndakaini_reservoir_timeseries_2010_2026.csv](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_timeseries_2010_2026.csv)
+
+**2.4 · Reconcile the calendar by sensor**
+
+| Source | Quarters | Scenes | Passed | Low coverage |
+| --- | --- | --- | --- | --- |
+| landsat-c2-l2 | 24 | 183 | 19 | 5 |
+| sentinel-2-l2a | 44 | 871 | 40 | 4 |
+
+[Inspect ndakaini_reservoir_timeseries_2010_2026.csv](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_timeseries_2010_2026.csv) · The image screen includes the provisional final quarter. Section 16 applies stricter scoring rules.
+
+<!-- /results -->
+
 
 ![From area to storage](../Data/Outputs/Notebook/Imagery/Charts/geometry.png)
 
 ### 3 · Satellite coverage
+<!-- results:3 -->
+
+**3 · Trace the inputs used in this run**
+
+| Input | Quarters | First | Last |
+| --- | --- | --- | --- |
+| GeoTIFF | 2 | 2026Q3 | 2026Q4 |
+| Measurements | 66 | 2010Q1 | 2026Q2 |
+
+[Inspect ndakaini_reservoir_timeseries_2010_2026.csv](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_timeseries_2010_2026.csv)
+
+<!-- /results -->
+
 
 ![Satellite coverage](../Data/Outputs/Notebook/Imagery/Charts/scenes.png)
 
 ### 3.1 · Satellite image preview
+<!-- results:3.1 -->
+
+**3.1 · Read the image dates**
+
+| Image | Use | Grid spacing |
+| --- | --- | --- |
+| 28 Jan 2023 | Natural-colour location reference | 10 m |
+| Q3 and Q4 2026 | Quarterly water classification | 20 m |
+
+[Inspect context.json](../Data/Inputs/Imagery/context.json)
+
+<!-- /results -->
+
 
 ![Natural-colour reservoir image and quarterly water-index composites](../Data/Outputs/Notebook/Imagery/Charts/satellite_preview.png)
 
 The preview uses the local colour image and the latest two available water-index rasters. Quarters with measurements alone still appear in the coverage chart.
 
 ### 4 · Water extent and gaps
+<!-- results:4 -->
+
+**4 · Follow one rejected quarter through interpolation**
+
+| Period | Raw km² | Used km² | Filled? | Storage (million m³) |
+| --- | --- | --- | --- | --- |
+| 2010Q1 | 2.2804 | 2.2804 | No | 51.45 |
+| 2010Q2 | 0.0908 | 2.3586 | Yes | 54.12 |
+| 2010Q3 | 2.4368 | 2.4368 | No | 56.83 |
+
+[Inspect ndakaini_reservoir_interpolated.csv](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_interpolated.csv) · The midpoint is calculated in area before converting it to volume.
+
+<!-- /results -->
+
 
 ![Water extent and gaps](../Data/Outputs/Notebook/Imagery/Charts/area.png)
 
-### 5 · Monthly inflow
+<a id="reservoir-results"></a>
+
+### 5 · From terrain to streams and monthly inflow
+<!-- results:5 -->
+
+**5.1 · Inspect the source terrain**
+
+| Grid | Cell width | Projection | Finite elevations |
+| --- | --- | --- | --- |
+| 2,324 × 2,562 | 15 m | EPSG:32737 | 99.69% |
+
+[Inspect gem15_dtm.tif](../Data/Inputs/Imagery/gem15_dtm.tif)
+
+**5.2 · Account for the drainage area**
+
+| Grid class | Cells | Area (km²) |
+| --- | --- | --- |
+| Reservoir | 12,461 | 2.8037 |
+| Contributing land | 306,599 | 68.9848 |
+| Basin including water | 319,060 | 71.7885 |
+
+[Inspect catchment_mask.tif](../Data/Outputs/Notebook/Layers/Raster/catchment_mask.tif) · The land polygon used for climate weights follows the exact margin.
+
+**5.3 · Check climate coverage before weighting**
+
+| Grid locations | Months | Rows | Last month |
+| --- | --- | --- | --- |
+| 110 | 144 | 15,840 | 2021-12 |
+
+[Inspect climate_grid.csv](../Data/Inputs/Tables/climate_grid.csv)
+
+**5.4 · Trace qualifying cells into reaches**
+
+| Selected cells | Headwaters | Junctions | Reaches | Inlets |
+| --- | --- | --- | --- | --- |
+| 5,408 | 29 | 24 | 53 | 5 |
+
+[Inspect streams.geojson](../Data/Outputs/Notebook/Layers/Vector/streams.geojson)
+
+<!-- /results -->
+
+
+Section 5 first builds the [stream network](../hydrology/README.md). The chart then converts area-weighted runoff into mean monthly inflow. Blank months have no runoff estimate.
 
 ![Monthly inflow](../Data/Outputs/Notebook/Imagery/Charts/monthly.png)
 
 ### 6 · The reservoir profile
+<!-- results:6 -->
+
+**6 · Locate the modelled cross-section**
+
+| Stations | First bank | Midpoint | Second bank | Width |
+| --- | --- | --- | --- | --- |
+| 111 | 517.87 m | 1001.67 m | 1,485.47 m | 967.60 m |
+
+[Inspect ndakaini_cross_section_profile.csv](../Data/Outputs/Notebook/Tables/ndakaini_cross_section_profile.csv) · Distances run south from the northern endpoint.
+
+<!-- /results -->
+
 
 ![The reservoir profile](../Data/Outputs/Notebook/Imagery/Charts/profile.png)
 
 ### 7 · Which years have gaps?
+<!-- results:7 -->
+
+**7 · Years with interpolated or provisional values**
+
+| Year | Eligible | Interpolated | Provisional |
+| --- | --- | --- | --- |
+| 2010 | 3 | 1 | 0 |
+| 2012 | 1 | 3 | 0 |
+| 2015 | 3 | 1 | 0 |
+| 2016 | 2 | 2 | 0 |
+| 2017 | 3 | 1 | 0 |
+| 2021 | 3 | 1 | 0 |
+| 2026 | 3 | 0 | 1 |
+
+[Inspect monte_carlo_input_years.csv](../Data/Outputs/Notebook/Tables/Validation/monte_carlo_input_years.csv)
+
+<!-- /results -->
+
 
 ![Which years have gaps?](../Data/Outputs/Notebook/Imagery/Charts/coverage.png)
 
 ### 8 · Storage over time
+<!-- results:8 -->
+
+**8 · Convert the measured change in area**
+
+| Period | Area (km²) | Level (m) | Volume (million m³) | Capacity |
+| --- | --- | --- | --- | --- |
+| 2026Q3 | 2.1504 | 2,033.21 | 47.11 | 67.30% |
+| 2026Q4 | 1.6112 | 2,025.79 | 30.56 | 43.65% |
+
+[Inspect ndakaini_reservoir_interpolated.csv](../Data/Outputs/Notebook/Tables/ndakaini_reservoir_interpolated.csv)
+
+**8.1 · Compare individual passes against the 95% rule**
+
+| Date | Clear | Capacity from pass |
+| --- | --- | --- |
+| 2019-12-15 | 91.80% | Withheld |
+| 2026-12-13 | 99.33% | 44.51% |
+| 2026-12-20 | 37.92% | Withheld |
+
+[Inspect satellite_ground_check.csv](../Data/Outputs/Notebook/Tables/Validation/satellite_ground_check.csv)
+
+<!-- /results -->
+
 
 **Quarterly storage and filled gaps**
 
@@ -519,50 +792,335 @@ The preview uses the local colour image and the latest two available water-index
 ![Satellite estimates and published readings](../Data/Outputs/Notebook/Imagery/Validation/satellite_ground_check.png)
 
 ### 9 · Does the shoreline definition matter?
+<!-- results:9 -->
+
+**9 · Reclassify Q3 and Q4 2026**
+
+| MNDWI cut-off | Level change (m) | Volume change (million m³) |
+| --- | --- | --- |
+| 0.00 | -7.23 | -16.71 |
+| 0.05 | -7.42 | -16.56 |
+| 0.10 | -7.90 | -16.86 |
+
+[Inspect threshold_check.csv](../Data/Outputs/Notebook/Tables/threshold_check.csv)
+
+<!-- /results -->
+
 
 ![Does the shoreline definition matter?](../Data/Outputs/Notebook/Imagery/Charts/sensitivity.png)
 
-</details>
-
-<details>
-<summary>Figures 10–15 · Shorelines, terrain and catchment evidence</summary>
-
 ### 10 · Compare two shorelines
+<!-- results:10 -->
+
+**10 · Check the two modelled outlines**
+
+| Period | Target area (km²) | Inward buffer (m) | Area error (m²) |
+| --- | --- | --- | --- |
+| 2017Q4 | 1.0356 | 147.86 | 0.58 |
+| 2024Q2 | 2.4512 | 18.10 | 2.55 |
+
+[Inspect shorelines.png](../Data/Outputs/Notebook/Imagery/Charts/shorelines.png)
+
+<!-- /results -->
+
+
+![The fixed 2023 context photograph, classified Q4 2026 pixels and the area-matched outline](../docs/figures/shoreline.png)
+
+The orange outline comes from shrinking a fixed margin until the area matches the classified pixels. Look at the central dry patch to see why equal total area does not imply an identical shoreline. The two historical outlines below use this same modelling approach.
 
 ![Illustrative area-matched shorelines for Q4 2017 and Q2 2024](../Data/Outputs/Notebook/Imagery/Charts/shorelines.png)
 
 The outlines match estimated surface areas. They are illustrative reconstructions of the shoreline.
 
+<a id="catchment-results"></a>
+
 ### 11 · Terrain above the reservoir
+<!-- results:11 -->
+
+**11 · Check that the catchment fits inside the elevation window**
+
+| Basin cells on outer edge | Lowest source elevation in basin | Highest |
+| --- | --- | --- |
+| 0 | 2,038.0 m | 3,518.0 m |
+
+[Inspect catchment_mask.tif](../Data/Outputs/Notebook/Layers/Raster/catchment_mask.tif)
+
+<!-- /results -->
+
 
 ![Terrain above the reservoir](../Data/Outputs/Notebook/Imagery/Charts/terrain.png)
 
 ### 12 · Where the streams converge
+<!-- results:12 -->
+
+**12 · Rank the channels at the shoreline**
+
+| Inlet | Upstream land (km²) |
+| --- | --- |
+| Inlet 1 | 31.661 |
+| Inlet 2 | 18.207 |
+| Inlet 3 | 7.500 |
+| Inlet 4 | 6.871 |
+| Inlet 5 | 1.886 |
+
+[Inspect crossings.geojson](../Data/Outputs/Notebook/Layers/Vector/crossings.geojson) · Small paths below the stream threshold still contribute to inflow.
+
+<!-- /results -->
+
+
+Follow the 53 reaches downstream to the five inlet points. The orange route beyond the wall is a possible exit. The model does not establish the spillway location or release rate.
 
 ![Where the streams converge](../Data/Outputs/Notebook/Imagery/Charts/catchment.png)
 
 ### 13 · Seasonal runoff
+<!-- results:13 -->
+
+**13 · Compare the same season across years**
+
+| Period | Runoff (mm) | Seasonal anomaly | Mean inflow (m³/s) |
+| --- | --- | --- | --- |
+| 2010Q1 | 193.84 | +180.4% | 1.720 |
+| 2010Q2 | 335.07 | -20.8% | 2.940 |
+| 2010Q3 | 3.42 | -93.8% | 0.030 |
+| 2010Q4 | 28.30 | -91.1% | 0.246 |
+
+[Inspect quarterly_flows.csv](../Data/Outputs/Notebook/Tables/quarterly_flows.csv) · Each row uses its own calendar quarter’s 2010–2021 reference.
+
+<!-- /results -->
+
 
 ![Seasonal runoff](../Data/Outputs/Notebook/Imagery/Charts/stress.png)
 
 ### 14 · Check forest overlap and stream crossings
+<!-- results:14 -->
+
+**14 · Verify the crossings and reserve intersection**
+
+| Crossings within 1 m | Reserve inside basin | Share of basin |
+| --- | --- | --- |
+| 6 of 6 | 44.78 km² | 62.4% |
+
+[Inspect forest.json](../Data/Outputs/Dashboard/forest.json)
+
+<!-- /results -->
+
 
 ![Gazetted forest within the drainage divide, streams and reservoir crossings](../Data/Outputs/Notebook/Imagery/Charts/forest_overlap.png)
 
 ### 15 · What could explain the decline?
+<!-- results:15 -->
+
+**15 · Inventory the evidence rasters**
+
+| Input | Saved grids | Years | Measurement |
+| --- | --- | --- | --- |
+| CHIRPS | 72 | 1991–2026 | October and November rainfall |
+| Hansen | 1 | 2010–2025 analysed | Year of tree-cover loss |
+
+[Inspect evidence](../Data/Inputs/Imagery/evidence)
+
+**15.1 · Sum annual loss over the two masks**
+
+| Area | Loss (ha) | Last observed year |
+| --- | --- | --- |
+| Whole basin | 289.31 | 2025 |
+| Reserve within basin | 110.00 | 2025 |
+
+[Inspect catchment_evidence.csv](../Data/Outputs/Notebook/Tables/catchment_evidence.csv)
+
+**15.2 · Weight and combine October and November rainfall**
+
+| Year | October (mm) | November (mm) | Combined (mm) | Anomaly |
+| --- | --- | --- | --- | --- |
+| 2024 | 150.00 | 529.30 | 679.30 | +17.93% |
+| 2025 | 262.29 | 115.30 | 377.59 | -34.45% |
+| 2026 | 184.59 | 261.84 | 446.43 | -22.50% |
+
+[Inspect rainfall_oct_nov.csv](../Data/Outputs/Notebook/Tables/rainfall_oct_nov.csv) · 1991–2020 combined mean = 576.01 mm.
+
+**15.3 · Match each year to Q4 minus Q3**
+
+| Year | Level change (m) | Volume change (million m³) | Prior loss (ha) |
+| --- | --- | --- | --- |
+| 2024 | -0.15 | -0.38 | 0.38 |
+| 2025 | -1.57 | -3.97 | 0.31 |
+| 2026 | -7.42 | -16.56 | 15.31 |
+
+[Inspect catchment_evidence.csv](../Data/Outputs/Notebook/Tables/catchment_evidence.csv)
+
+**15.4 · Illustrate a constant −2 m³/s imbalance**
+
+| Days | Conditional change (million m³) |
+| --- | --- |
+| 1 | -0.1728 |
+| 30 | -5.1840 |
+| 90 | -15.5520 |
+
+[Inspect flow_scenario.csv](../Data/Outputs/Notebook/Tables/flow_scenario.csv) · These assumptions are separate from gauge measurements.
+
+**15.5 · Check how individual years affect the result**
+
+| Predictor | Adjusted rank correlation | Leave-one-year-out range |
+| --- | --- | --- |
+| Rainfall | -0.120 | -0.381 to 0.062 |
+| Prior reserve loss | -0.073 | -0.238 to 0.183 |
+
+[Inspect evidence.json](../Data/Outputs/Dashboard/evidence.json) · Both ranges cross zero in the 13-year sample.
+
+<!-- /results -->
+
+
+![CHIRPS grid cells, basin weights and tree-cover loss inside the drainage boundary](../docs/figures/evidence.png)
+
+Read each cell in A with its overlap in B. The ten weighted intersections give 446.43 mm for October–November 2026. C shows loss pixels for 2010–2025. Its green area is the reserve overlap, so the maps cover different time periods.
 
 ![What could explain the decline?](../Data/Outputs/Notebook/Imagery/Validation/catchment_evidence.png)
 
-</details>
-
-<details>
-<summary>Figures 16–20 · Historical checks and simulated water levels</summary>
+<a id="simulation-results"></a>
 
 ### 16 · Reconstruct the historical record
+<!-- results:16 -->
+
+**16.1 · Reconcile the first quarter**
+
+| Month | Days | Inflow (m³/s) | Volume (million m³) |
+| --- | --- | --- | --- |
+| 2010-01 | 31 | 0.1706 | 0.4571 |
+| 2010-02 | 28 | 1.1846 | 2.8659 |
+| 2010-03 | 31 | 3.7521 | 10.0496 |
+
+[Inspect monthly_inflow.csv](../Data/Outputs/Notebook/Tables/monthly_inflow.csv) · Q1 2010 total = 13.3726 million m³.
+
+**16.2 · Distinguish model inputs from validation targets**
+
+| Class | Quarters | Simulation | Scoring |
+| --- | --- | --- | --- |
+| Eligible | 58 | Yes | Yes |
+| Interpolated | 9 | Yes | No |
+| Provisional | 1 | Yes | No |
+
+[Inspect quarterly_history.csv](../Data/Outputs/Notebook/Tables/Validation/quarterly_history.csv)
+
+**16.3 · Reconcile the historical series**
+
+| Years | Storage rows | Changes | Complete inflow quarters |
+| --- | --- | --- | --- |
+| 17 | 68 | 67 | 48 |
+
+[Inspect quarterly_history.csv](../Data/Outputs/Notebook/Tables/Validation/quarterly_history.csv)
+
+<!-- /results -->
+
 
 ![Reconstruct the historical record](../Data/Outputs/Notebook/Imagery/Charts/history.png)
 
 ### 17 · Simulate 40 quarters
+<!-- results:17 -->
+
+**17.1 · Translate each scenario into a quarterly shift**
+
+| Scenario | Multiplier | Shift (million m³) |
+| --- | --- | --- |
+| Baseline | +0.0 | +0.0000 |
+| Pressure | -0.1 | -0.7527 |
+| Recovery | +0.1 | +0.7527 |
+
+[Inspect forecast.json](../Data/Outputs/Dashboard/forecast.json)
+
+**17.2 · Count transitions by destination quarter**
+
+| Q1 | Q2 | Q3 | Q4 | Fitted slope | Residual SD (million m³) |
+| --- | --- | --- | --- | --- | --- |
+| 16 | 17 | 17 | 17 | 0.7259 | 7.5267 |
+
+[Inspect forecast.json](../Data/Outputs/Dashboard/forecast.json)
+
+**17.3 · Convert baseline storage back to area and elevation**
+
+| Median for | Volume (million m³) | Area (km²) | Level (m) | Capacity |
+| --- | --- | --- | --- | --- |
+| 2027 Q1 | 36.74 | 1.8219 | 2,028.82 | 52.49% |
+| 2036 Q4 | 37.08 | 1.8331 | 2,028.97 | 52.97% |
+
+[Inspect monte_carlo_quarters.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_quarters.csv)
+
+**17.4 · Verify the selected run against the three selection criteria**
+
+| Series | Minimum | Final | Mean absolute change (points) |
+| --- | --- | --- | --- |
+| Median of each metric | 26.05% | 52.97% | 9.84 |
+| Run 9,183 | 26.39% | 53.09% | 9.88 |
+
+[Inspect monte_carlo_paths.npz](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_paths.npz)
+
+**17.5 · Align the time axis with the source table**
+
+| Position | Quarter | Run | Capacity |
+| --- | --- | --- | --- |
+| 1 | 2027Q1 | 9183 | 40.30% |
+| 4 | 2027Q4 | 9183 | 49.12% |
+| 40 | 2036Q4 | 9183 | 53.09% |
+
+[Inspect monte_carlo_example.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_example.csv)
+
+**17.6 · Compare one path with the full baseline distribution**
+
+| Quarter | P05 | Selected path | P50 | P95 |
+| --- | --- | --- | --- | --- |
+| 2027Q1 | 32.02% | 40.30% | 52.49% | 75.75% |
+| 2035Q4 | 25.79% | 26.39% | 53.35% | 74.51% |
+| 2036Q4 | 25.85% | 53.09% | 52.97% | 74.44% |
+
+[Inspect monte_carlo_quarters.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_quarters.csv)
+
+**17.7 · Track the same path through its low point**
+
+| Milestone | Quarter | Level (m) | Capacity |
+| --- | --- | --- | --- |
+| Start | 2027Q1 | 2,024.53 | 40.30% |
+| Lowest | 2035Q4 | 2,018.41 | 26.39% |
+| End | 2036Q4 | 2,029.01 | 53.09% |
+
+[Inspect monte_carlo_example.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_example.csv)
+
+**17.8 · Verify the simulation arrays**
+
+| Scenario | Quarters | Paths | Values outside 0–70 million m³ |
+| --- | --- | --- | --- |
+| Baseline | 40 | 10000 | 0 |
+| Pressure | 40 | 10000 | 0 |
+| Recovery | 40 | 10000 | 0 |
+
+[Inspect monte_carlo_paths.npz](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_paths.npz)
+
+**17.9 · Test the effect of using only eligible pairs**
+
+| Scenario | All quarters | Eligible pairs only | Difference (points) |
+| --- | --- | --- | --- |
+| Baseline | 64.78% | 32.66% | +32.12 |
+| Pressure | 79.33% | 51.28% | +28.05 |
+| Recovery | 51.91% | 19.28% | +32.63 |
+
+[Inspect monte_carlo_input_sensitivity.csv](../Data/Outputs/Notebook/Tables/Validation/monte_carlo_input_sensitivity.csv) · Each entry counts paths below 30% at least once during the decade.
+
+**17.10 · Compare four quarterly counts with one annual count**
+
+| Baseline 2027 | Q1 | Q2 | Q3 | Q4 | Any quarter |
+| --- | --- | --- | --- | --- | --- |
+| Below 30% | 0.00% | 6.73% | 1.10% | 8.47% | 14.09% |
+
+[Inspect monte_carlo_annual.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_annual.csv)
+
+**17.11 · Check the comparison chart against the source array**
+
+| Displayed runs | Baseline population | Selected run | Values checked |
+| --- | --- | --- | --- |
+| 12 | 10000 | 9,183 | 40 |
+
+[Inspect monte_carlo_comparison.png](../Data/Outputs/Notebook/Imagery/Forecast/monte_carlo_comparison.png) · The selected trajectory matches its source column in every quarter.
+
+<!-- /results -->
+
 
 The first chart compares the first 11 baseline simulations with Run 9,183, highlighted in blue. The second chart follows the selected run on its own.
 
@@ -573,15 +1131,166 @@ Run 9,183 begins at 40.3% full in Q1 2027, reaches its minimum of 26.4% in Q4 20
 ![Run 9,183 quarterly storage from 2027 to 2036](../Data/Outputs/Notebook/Imagery/Forecast/monte_carlo_selected_run.png)
 
 ### 18 · Check the historical performance
+<!-- results:18 -->
+
+**18 · Check forecast errors by lead time**
+
+| Quarters ahead | Tests | MAE (m) | RMSE (m) | Inside P05–P95 |
+| --- | --- | --- | --- | --- |
+| 1 | 33 | 2.86 | 3.74 | 84.8% |
+| 4 | 30 | 4.52 | 5.46 | 83.3% |
+| 8 | 26 | 3.59 | 4.00 | 96.2% |
+| 12 | 22 | 3.66 | 4.26 | 95.5% |
+
+[Inspect monte_carlo_checks.csv](../Data/Outputs/Notebook/Tables/Validation/monte_carlo_checks.csv)
+
+<!-- /results -->
+
 
 ![Check the historical performance](../Data/Outputs/Notebook/Imagery/Forecast/monte_carlo_checks.png)
 
 ### 19 · Compare pressure and recovery
+<!-- results:19 -->
+
+**19 · Count each path once across 40 quarters**
+
+| Scenario | Paths below 30% | Total paths | Decade frequency |
+| --- | --- | --- | --- |
+| Baseline | 6,478 | 10,000 | 64.78% |
+| Pressure | 7,933 | 10,000 | 79.33% |
+| Recovery | 5,191 | 10,000 | 51.91% |
+
+[Inspect monte_carlo_decade.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_decade.csv)
+
+<!-- /results -->
+
+
+![Selected run and simulated capacity range compared with the quarterly share below 30 percent](../docs/figures/simulation.png)
+
+A quarterly bar counts paths below 30% on one date. The decade measure counts each path once if it crossed the threshold at any time. This distinction explains why the baseline decade value is higher than any single bar.
 
 ![Compare pressure and recovery](../Data/Outputs/Notebook/Imagery/Forecast/monte_carlo_risk.png)
 
+<a id="delivery-results"></a>
+
 ### 20 · Map the first quarter of 2027
+<!-- results:20 -->
+
+**20.1 · Verify the image used as a map backdrop**
+
+| Scene date | Size (pixels) | Ground coverage | Purpose |
+| --- | --- | --- | --- |
+| 2023-01-28 | 442 × 269 | 4,420 × 2,690 m | Location reference |
+
+[Inspect context.jpg](../Data/Inputs/Imagery/context.jpg)
+
+**20.2 · Match selected-run polygons to the quarterly table**
+
+| First period | Last period | CSV rows | Polygons | Valid geometries |
+| --- | --- | --- | --- | --- |
+| 2027Q1 | 2036Q4 | 40 | 40 | 40 |
+
+[Inspect monte_carlo_example.geojson](../Data/Outputs/Notebook/Layers/Vector/Forecast/monte_carlo_example.geojson)
+
+**20.3 · Map the Q1 2027 baseline percentiles**
+
+| Outline | Area (km²) | Level (m) | Capacity |
+| --- | --- | --- | --- |
+| P05 | 1.3105 | 2,021.10 | 32.02% |
+| Median | 1.8219 | 2,028.82 | 52.49% |
+| P95 | 2.3267 | 2,035.43 | 75.75% |
+
+[Inspect monte_carlo_2027Q1.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_2027Q1.csv)
+
+<!-- /results -->
+
 
 ![Map the first quarter of 2027](../Data/Outputs/Notebook/Imagery/Forecast/monte_carlo_2027Q1.png)
 
-</details>
+### 21 · Interpret the ten-year outlook
+<!-- results:21 -->
+
+**21 · Compare capacity at the end of 2036**
+
+| Q4 scenario | P05 | Median | P95 | Median level (m) |
+| --- | --- | --- | --- | --- |
+| Baseline | 25.85% | 52.97% | 74.44% | 2,028.97 |
+| Pressure | 21.94% | 49.05% | 70.56% | 2,027.68 |
+| Recovery | 29.76% | 56.88% | 78.33% | 2,030.20 |
+
+[Inspect monte_carlo_quarters.csv](../Data/Outputs/Notebook/Tables/Forecast/monte_carlo_quarters.csv) · Endpoint percentiles do not describe how often a path crossed the threshold earlier.
+
+<!-- /results -->
+
+
+Compare the final quarter with the minimum reached earlier in each path. A reservoir can recover by the end of 2036 after crossing the low-storage threshold. The baseline example reached 26.39% in Q4 2035 and ended at 53.09%.
+
+### 22 · Reconcile the scenario maps and tables
+<!-- results:22 -->
+
+**22 · Reconcile the scenario exports**
+
+| Scenario | CSV rows | JSON rows | Valid polygons | Ordered percentile sets |
+| --- | --- | --- | --- | --- |
+| Baseline | 40 | 40 | 40 | 40 |
+| Pressure | 40 | 40 | 40 | 40 |
+| Recovery | 40 | 40 | 40 | 40 |
+
+[Inspect monte_carlo_medians.geojson](../Data/Outputs/Notebook/Layers/Vector/Forecast/monte_carlo_medians.geojson) · All exported median levels agree with the quarterly table.
+
+<!-- /results -->
+
+
+Read each row across. Each scenario should have 40 quarterly records in the CSV and JSON and 40 valid polygons. A lower count indicates that an export needs investigation before publishing.
+
+### 23 · Verify the dashboard handoff
+<!-- results:23 -->
+
+**23.1 · Separate observations from playback frames**
+
+| Historical quarters | Interpolated | Profile stations | Intermediate shapes |
+| --- | --- | --- | --- |
+| 68 | 9 | 111 | 259 |
+
+[Inspect data.json](../Data/Outputs/Dashboard/data.json) · Intermediate shapes smooth the animation without adding measurements.
+
+**23.2 · Decode the packaged satellite backgrounds**
+
+| Layer | Encoding | Pixels | Display |
+| --- | --- | --- | --- |
+| clear.json | WEBP | 2,741 × 2,711 | Local satellite view |
+| region.json | JPEG | 4,500 × 2,250 | Regional overview |
+
+[Inspect dashboard](../Data/Inputs/Imagery/dashboard)
+
+**23.3 · Check the nine files delivered to the dashboard**
+
+| First loaded | File | Result | Bytes |
+| --- | --- | --- | --- |
+| Story | [data.json](../Data/Outputs/Dashboard/data.json) | 68 historical quarters | 788,507 |
+| Story | [forecast.json](../Data/Outputs/Dashboard/forecast.json) | 40 selected quarters | 950,303 |
+| Story | [hydro.json](../Data/Outputs/Dashboard/hydro.json) | 53 reaches and 68 flow records | 2,367,339 |
+| Story | [forest.json](../Data/Outputs/Dashboard/forest.json) | 44.78 km² reserve overlap | 34,627 |
+| Story | [evidence.json](../Data/Outputs/Dashboard/evidence.json) | 17 annual comparisons | 7,871 |
+| Analysis | [outlook.json](../Data/Outputs/Dashboard/outlook.json) | 120 scenario quarters | 2,529,532 |
+| Analysis | [shorelines.json](../Data/Outputs/Dashboard/shorelines.json) | 259 playback shapes | 1,751,498 |
+| Analysis | [clear.json](../Data/Outputs/Dashboard/clear.json) | 2,741 × 2,711 pixels | 5,974,495 |
+| Analysis | [region.json](../Data/Outputs/Dashboard/region.json) | 4,500 × 2,250 pixels | 4,907,908 |
+
+[Inspect inventory.csv](../Data/inventory.csv)
+
+<!-- /results -->
+
+
+The first five files load with Story. The remaining four support Analysis. The hosted version reads these files directly. The offline version must be rebuilt to include a new set of outputs.
+
+### Refresh the evidence after rerunning the notebook
+
+Save and close the notebook after completing Section 23. From the project root, use the same Python environment as the analysis and a local installation of Node.js.
+
+```powershell
+python docs/processing_figures.py
+python docs/step_results.py
+```
+
+The [figure script](../docs/processing_figures.py) creates the six processing illustrations. The [table script](../docs/step_results.py) reads saved outputs, checks them and refreshes the marked result cells and README tables. It also synchronises the dashboard guide. The overview diagram and explanatory text describe the supplied run. Review them separately if inputs change.

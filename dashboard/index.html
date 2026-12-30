@@ -27,7 +27,7 @@
           <button id="analysisMode" aria-pressed="false">Analysis</button>
         </nav>
         <div class="tools">
-          <button id="export">↓ Export CSV</button>
+          <button id="export">Export CSV</button>
           <select id="year" aria-label="Year"></select>
           <select id="quarter" aria-label="Quarter">
             <option>Q1</option>
@@ -54,30 +54,22 @@
       </div>
       <section class="stats" id="stats"></section>
       <nav id="tabs" aria-label="Analysis view">
-        <button id="mapTab" class="active">Map</button>
-        <button id="sectionTab">Profile &amp; stats</button>
+        <button id="mapTab" class="active" aria-pressed="true">Map</button>
+        <button id="sectionTab" aria-pressed="false">Profile &amp; stats</button>
       </nav>
       <div class="grid">
         <article class="panel mapcard">
           <div id="map"></div>
           <span id="outlookKey" hidden></span>
           <button id="layersTab" aria-expanded="false" aria-controls="layerPanel">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
-            </svg>
             Layers
-            <span aria-hidden="true">⌄</span>
+            <span aria-hidden="true"></span>
           </button>
           <div id="layerPanel" role="region" aria-label="Map controls" hidden>
+            <div class="row layerHeading">
+              <h2>Map layers</h2>
+              <button id="closeLayers" aria-label="Close map layers"></button>
+            </div>
             <div class="mapActions">
               <button id="expand" aria-pressed="false">Expand</button>
               <button id="home">Fit dam</button>
@@ -93,6 +85,7 @@
               </select>
             </div>
             <div class="layerOptions">
+              <h3>Reservoir</h3>
               <label>
                 <input type="checkbox" id="water" checked />
                 Estimated water area
@@ -105,6 +98,11 @@
                 <input type="checkbox" id="outlookToggle" autocomplete="off" />
                 Q1 2027 shoreline
               </label>
+              <label class="sectionOption">
+                <input type="checkbox" checked id="line" />
+                N–S section
+              </label>
+              <h3>Catchment and flow</h3>
               <label style="grid-column: 1/-1">
                 <input type="checkbox" id="catchmentPolygon" autocomplete="off" />
                 Catchment boundary
@@ -132,10 +130,6 @@
                     border-radius: 2px;
                   "
                 ></span>
-              </label>
-              <label class="sectionOption">
-                <input type="checkbox" checked id="line" />
-                N–S section
               </label>
               <label>
                 <input type="checkbox" id="streams" checked />
@@ -212,7 +206,7 @@
         </div>
         <svg class="chart" id="history" role="img" aria-label="Quarterly reservoir trend"></svg>
         <div class="playback">
-          <button id="prev" aria-label="Previous quarter">◀</button>
+          <button id="prev" aria-label="Previous quarter"></button>
           <select id="scenario" aria-label="2027–2036 scenario" hidden autocomplete="off">
             <option value="example" selected>Selected run</option>
             <option value="Baseline">Baseline</option>
@@ -220,7 +214,7 @@
             <option value="Recovery">Recovery</option>
           </select>
           <input id="range" aria-label="Quarter timeline" type="range" min="0" max="107" />
-          <button id="next" aria-label="Next quarter">▶</button>
+          <button id="next" aria-label="Next quarter"></button>
           <select id="speed" aria-label="Playback speed" autocomplete="off">
             <option value="0">Paused</option>
             <option value="1600" selected>0.5×</option>
@@ -229,7 +223,7 @@
           </select>
         </div>
       </article>
-      <div id="warn"></div>
+      <div id="warn" role="alert"></div>
       <details>
         <summary>
           Data sources

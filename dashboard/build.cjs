@@ -38,7 +38,7 @@ const template = fs
   .readFileSync('index.html', 'utf8')
   .replace('<div id="forestShare"></div>', '<div id="forestShare">' + forestShare + '</div>')
   .replace('<div id="hydroStats"></div>', '<div id="hydroStats">' + stats + '</div>')
-  .replace('/*THEME*/', () => fs.readFileSync('theme.css', 'utf8'))
+  .replace('/*THEME*/', () => fs.readFileSync('theme.css', 'utf8') + '\n' + require('./icons.cjs'))
   .replace('/*LIB*/', () =>
     fs.readFileSync('node_modules/maplibre-gl/dist/maplibre-gl.css', 'utf8'),
   )
